@@ -251,7 +251,7 @@ Informe \texttt{Etapa2\_12\_union\_panel\_semana.html}: unión semanal de clima,
 \subsection{Ingeniería de variables para SAIDI y SAIFI}
 \label{app:html-etapa4-01}
 Informe \texttt{Etapa4\_01\_feature\_engineering\_general.html}: exploración de relaciones clima--indicador, matrices de correlación y gráficos de pares sobre el panel cuadrante--semana, como paso previo a la formalización de $SAIFI$ y $SAIDI$ con el denominador de usuarios totales.
-\href{\urlEtapaCuatroUno}{Abrir informe}. \textit{Nota:} es un informe exploratorio previo a la definición final de las respuestas; las fórmulas de trabajo de $SAIFI$ y $SAIDI$ que emplea difieren de las adoptadas, que son las de la ecuación~\eqref{eq:respuestas_saidi_saifi} (Sección~\ref{sec:construccion_respuesta}).
+\href{\urlEtapaCuatroUno}{Abrir informe}. \textit{Nota:} es un informe exploratorio previo a la definición final de las respuestas; las fórmulas de trabajo de $SAIFI$ y $SAIDI$ que emplea difieren de las adoptadas, que son las de la Ecuación~\eqref{eq:respuestas_saidi_saifi} (Sección~\ref{sec:construccion_respuesta}).
 
 \subsection{Incorporación y selección de rezagos}
 \label{app:html-etapa4-02}
@@ -261,20 +261,25 @@ Informe \texttt{Etapa4\_02\_rezagos\_SAIDI.html}: justificación econométrica d
 \subsection{Modelo espacial de SAIDI}
 \label{app:html-etapa5-01}
 Informe \texttt{Etapa5\_01\_modelo\_SAIDI\_espacial.html}: estimación, validación e interpretación del modelo espacial de SAIDI.
-\href{\urlEtapaCincoUno}{Abrir informe}. \textit{Nota:} informe preliminar con la especificación contemporánea y el panel previo a la corrección de la sismicidad; las cifras definitivas son las de la re-estimación final (Apéndice~\ref{app:codigo-cierre}).
+\href{\urlEtapaCincoUno}{Abrir informe}. \textit{Nota:} informe preliminar con la especificación contemporánea y el panel previo a la corrección de la sismicidad; las cifras definitivas son las de la reestimación final (Apéndice~\ref{app:codigo-cierre}).
 
 \subsection{Modelo espacial de SAIFI}
 \label{app:html-etapa5-02}
 Informe \texttt{Etapa5\_02\_modelo\_SAIFI\_espacial.html}: estimación, validación e interpretación del modelo espacial de SAIFI.
-\href{\urlEtapaCincoDos}{Abrir informe}. \textit{Nota:} informe preliminar; las cifras definitivas son las de la re-estimación final (Apéndice~\ref{app:codigo-cierre}).
+\href{\urlEtapaCincoDos}{Abrir informe}. \textit{Nota:} informe preliminar; las cifras definitivas son las de la reestimación final (Apéndice~\ref{app:codigo-cierre}).
 
-\subsection{Re-estimación final de la Etapa 5}
+\subsection{Reestimación final de la Etapa 5}
 \label{app:codigo-cierre}
 Script \texttt{Etapa2\_13\_correccion\_sismos.R} (reconstrucción de las variables sísmicas) e informe \texttt{Etapa5\_09\_reestimacion\_v3.Rmd} (especificación \emph{ex ante} sin variables con fechas posteriores, muestra común, pronósticos de referencia, ajuste de hiperparámetros, origen móvil anidado, Diebold--Mariano semanal y remuestreo por bloques, calibración y utilidad del clasificador de ocurrencia, pronóstico incondicional con retransformación de Duan, modelos espaciales con validación por franjas y trazabilidad de variables). Generan las cifras de la Sección~\ref{sec:resultados-etapa5}; reemplazan a \texttt{Etapa5\_03\_reestimacion\_cierre.R} de la versión anterior.
 
-\subsection{Panel construido por evento}
+\subsection{Panel con la duración repartida entre semanas}
+\label{app:html-etapa2-15}
+Informe \texttt{Etapa2\_15\_panel\_repartido.html}: consolidación de los registros técnicos repetidos, conciliación entre la tabla de eventos y el panel (Tabla~\ref{tab:conciliacion_eventos}), reparto de la duración de cada evento entre las semanas que abarca, eventos abiertos al cierre de cada semana, ejemplos con registros reales (Tabla~\ref{tab:ejemplos_reparto}) y construcción del panel de la sensibilidad con el evento completo en su semana de inicio. Produce \texttt{data\_final\_modelo\_cuadrantes\_repartido.rds}, panel sobre el que se estiman los resultados de la Etapa~5. El script \texttt{Etapa2\_16\_comparacion\_construcciones.R} genera las comparaciones del Apéndice~\ref{app:robustez_indicador}.
+\href{\urlCodigoCierre}{Abrir carpeta de código}.
+
+\subsection{Panel con el evento completo en su semana de inicio}
 \label{app:html-etapa2-14}
-Informe \texttt{Etapa2\_14\_panel\_por\_evento.html}: diagnóstico de la tabla de eventos (eventos múltiples por elemento y día, eventos que cruzan semanas, duraciones extremas), reconstrucción de las respuestas evento a evento y conciliación con el panel vigente (Apéndice~\ref{app:robustez_indicador}).
+Informe \texttt{Etapa2\_14\_panel\_por\_evento.html}: primera reconstrucción evento a evento, con cada evento asignado completo a su semana de inicio y sin consolidar los registros repetidos. Se conserva como sensibilidad (Apéndice~\ref{app:robustez_indicador}).
 \href{\urlCodigoCierre}{Abrir carpeta de código}.
 
 \subsection{Indicadores de clima extremo}
@@ -356,7 +361,9 @@ Exposición externa (complementaria) & MODIS MOD13Q1 (NDVI); SGC (catálogo de s
 \end{tabularx}
 \end{table}
 
-La Tabla~\ref{tab:trazabilidad_variables} complementa el diccionario con la trazabilidad de cada variable candidata: la fuente, la fecha a la que corresponde la observación, la transformación aplicada, la decisión adoptada y los modelos que la usan. Las variables del inventario de red provienen del corte vigente del inventario, que no conserva el histórico de altas y bajas; su uso en 2024--2025 supone que la red del cuadrante fue estable en ese periodo, supuesto que se declara como limitación.
+La Tabla~\ref{tab:trazabilidad_variables} complementa el diccionario con la trazabilidad de cada variable candidata: la fuente, la fecha a la que corresponde la observación, la transformación aplicada, la decisión adoptada y los modelos que la usan. Las variables del inventario de red provienen del corte vigente del inventario, que no conserva el histórico de altas y bajas; su uso en 2024--2025 supone que la red del cuadrante fue estable en ese periodo, supuesto que se declara como limitación. Ese supuesto no puede verificarse directamente, pero la base comercial de usuarios, que sí tiene periodicidad mensual y proviene de un sistema distinto, ofrece una evidencia indirecta: entre enero de 2024 y diciembre de 2025 los usuarios totales del operador crecieron un $4{.}9$~\%, el número de usuarios por cuadrante cambió una mediana del $1{.}8$~\%, solo $32$ de los $340$ cuadrantes con usuarios variaron más del $10$~\% y el orden de los cuadrantes por número de usuarios se mantuvo (correlación de Spearman de $0{.}999$). Una red que hubiera crecido de forma apreciable en algunas zonas habría dejado huella en esa base. Lo que no puede verificarse es la reposición de equipos sin cambio en el número de elementos, ni la fecha de las altas de las zonas que sí crecieron.
+
+Dos comprobaciones de disponibilidad temporal complementan la tabla. La primera concierne al NDVI. La serie semanal integrada inicialmente provenía de una interpolación lineal entre composiciones de MODIS separadas, en mediana, por $16$ semanas; el valor interpolado en una semana combina la composición anterior con la siguiente, que en mediana es $8$ semanas posterior (\texttt{Etapa4\_04\_ndvi\_disponibilidad.R}). El rezago de una semana no bastaba, por tanto, para garantizar que el NDVI rezagado solo usara información disponible. Por ello, la especificación final usa una serie de \emph{último valor conocido}, que en cada semana conserva la composición más reciente (Sección~\ref{sec:disponibilidad_ndvi}), y la serie interpolada se conserva como sensibilidad (Tabla~\ref{tab:sens_construccion_modelos}). La segunda concierne a los rezagos propios y de vecinos de la respuesta: con la duración repartida entre semanas, el rezago de la semana $s-1$ contiene solo horas transcurridas hasta el cierre de esa semana, de modo que está disponible al pronosticar la semana $s$; con la asignación del evento completo a la semana de inicio, en cambio, el rezago podía incluir horas de eventos que seguían abiertos.
 
 \begin{landscape}
 \begin{table}[!htbp]
@@ -370,7 +377,7 @@ La Tabla~\ref{tab:trazabilidad_variables} complementa el diccionario con la traz
 \midrule
 \texttt{temp\_media\_semana}, \texttt{viento\_max\_semana}, \texttt{precip\_total\_semana} & NASA POWER (diario por cuadrante) & Semana $s$, disponible al cierre de $s$ & Agregación semanal; rezago de una semana & Retenida ($t-1$) & Panel (FE, OLS, RF) y ocurrencia \\
 \texttt{precip\_ma4} & NASA POWER & Semanas $s-3$ a $s$ & Media móvil de cuatro semanas; rezago de una semana & Retenida ($t-1$) & Panel y ocurrencia \\
-\texttt{ndvi\_semanal}, \texttt{ndvi\_vecinos} & MODIS MOD13Q1 & Composición de la semana $s$ & Interpolación semanal; promedio de vecinos con $\mathbf{W}$; rezago de una semana & Retenida ($t-1$) & Panel y ocurrencia \\
+\texttt{ndvi\_semanal}, \texttt{ndvi\_vecinos} & MODIS MOD13Q1 & Composiciones separadas por unas $16$ semanas & Último valor conocido (composición más reciente al cierre de la semana); promedio de vecinos con $\mathbf{W}$; rezago de una semana & Retenida ($t-1$); sensibilidad con interpolación lineal, que usa la composición siguiente & Panel y ocurrencia \\
 \texttt{n\_sismos\_r50}, \texttt{dist\_sismo\_min\_km\_r50} & SGC & Semana $s$ & Conteo en $50$~km y distancia mínima; rezago de una semana & Retenida ($t-1$) & Panel y ocurrencia \\
 $\log(1+Y_{s-1})$ y $\log(1+\overline{Y}_{\mathcal{N},s-1})$ & Respuesta construida & Semana $s-1$ & \texttt{log1p} del nivel rezagado & Retenida & Panel \\
 \texttt{hubo\_falla} rezagada & Respuesta construida & Semana $s-1$ & Indicador $0/1$ & Retenida & Ocurrencia \\
@@ -388,64 +395,153 @@ Temperatura máxima y mínima, humedad, viento medio & NASA POWER & Semana $s$ &
 \end{table}
 \end{landscape}
 
-\section{Robustez de la construcción del indicador operativo}
+\section{Sensibilidad a la construcción del indicador operativo}
 \label{app:robustez_indicador}
 
-El panel de modelado construye las respuestas a partir del panel activo--día, y esa construcción tiene tres rasgos que pueden afectar al indicador. Primero, cuando un mismo elemento registra varios eventos en un día, el panel diario suma su frecuencia y su duración pero conserva los usuarios afectados de uno solo de ellos. Segundo, el SAIDI operativo semanal es el producto de totales semanales, $\texttt{duracion\_total}_{q,s}\times\texttt{usuarios\_afectados}_{q,s}/UT_{m(s)}$, y no la suma de duración por usuarios de cada evento. Tercero, la frecuencia y los usuarios se asignan a la semana en que inicia el evento, mientras que la duración se distribuye entre los días que abarca. Para cuantificar el efecto de estas decisiones se reconstruyeron las respuestas directamente desde \texttt{tabla\_eventos\_ajustado.csv} con una sola regla temporal ---cada evento completo se asigna a la semana en que inicia--- y con la forma por evento del indicador,
-\begin{equation}
-    \begin{aligned}
-    \mathrm{SAIDI}^{\mathrm{ev}}_{q,s} &= \frac{\sum_{i \in (q,s)} D_i\,NU_i}{UT_{m(s)}}, \\[4pt]
-    \mathrm{SAIFI}^{\mathrm{ev}}_{q,s} &= \frac{\sum_{i \in (q,s)} NU_i}{UT_{m(s)}},
-    \end{aligned}
-    \label{eq:indicador_por_evento}
-\end{equation}
-donde:
+Las respuestas de este trabajo se construyen evento a evento, con la frecuencia registrada en la semana de inicio y la duración repartida entre las semanas que abarca cada evento (Ecuación~\eqref{eq:respuestas_saidi_saifi}). Este apéndice compara esa construcción con las alternativas consideradas durante el proyecto, a partir de los informes \texttt{Etapa2\_15\_panel\_repartido} y \texttt{Etapa2\_16\_comparacion\_construcciones}. Las alternativas difieren en tres reglas, que conviene separar porque cada una modifica cantidades distintas:
 \begin{itemize}
-    \item $i \in (q,s)$: Eventos cuyo elemento fallado pertenece al cuadrante $q$ y que inician en la semana $s$.
-    \item $D_i$: Duración del evento $i$, en horas.
-    \item $NU_i$: Usuarios afectados por el evento $i$.
-    \item $UT_{m(s)}$: Usuarios totales del operador en el mes de inicio de la semana $s$.
+    \item \textit{Regla temporal}: repartir la duración entre semanas o asignar el evento completo a la semana en que inicia.
+    \item \textit{Registros técnicos repetidos}: consolidar en un solo evento las filas con el mismo identificador, elemento, desconexión y usuarios, o conservarlas como eventos distintos.
+    \item \textit{Agregación}: sumar evento a evento el producto de duración y usuarios, o multiplicar los totales semanales de duración y de usuarios afectados calculados desde el panel activo--día, que además conserva los usuarios de un solo evento cuando un elemento falla varias veces el mismo día.
 \end{itemize}
-El procedimiento y sus verificaciones se documentan en el informe \texttt{Etapa2\_14\_panel\_por\_evento}. La Tabla~\ref{tab:robustez_indicador} resume el diagnóstico de la tabla de eventos y la comparación entre ambas construcciones.
+
+\subsection{Diagnóstico de la tabla de eventos}
+
+La Tabla~\ref{tab:diagnostico_eventos} resume las particularidades de la tabla de eventos que motivan cada regla. Las cifras se refieren a los $33\,574$ eventos ubicados en un cuadrante que inician en 2024--2025, después de consolidar los registros repetidos; las afectaciones son afectaciones usuario--evento, no personas únicas.
 
 \begin{table}[!htbp]
 \centering\small
-\caption{Diagnóstico de la tabla de eventos 2024--2025 y comparación entre el panel vigente y el panel construido por evento}
-\label{tab:robustez_indicador}
-\begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l r}
+\caption{Diagnóstico de la tabla de eventos del panel de modelado (2024--2025)}
+\label{tab:diagnostico_eventos}
+\begin{tabularx}{\textwidth}{@{}Xr@{}}
 \toprule
-\textbf{Medida} & \textbf{Valor} \\
+Medida & Valor \\
 \midrule
-\multicolumn{2}{l}{\textit{Tabla de eventos ($39\,272$ eventos que inician en 2024--2025)}} \\
-Eventos en un elemento--día con más de un evento & $2\,444$ ($6{.}2$~\%) \\
-Usuarios afectados de los eventos no conservados en el panel diario & $4\,095\,442$ ($36{.}6$~\%) \\
-Eventos que terminan en una semana posterior a la de inicio & $3\,892$ ($9{.}9$~\%) \\
-Horas de interrupción de esos eventos (\% del total) & $59{.}1$ \\
-Eventos de más de $24$ horas & $8\,987$ ($22{.}9$~\%) \\
+\multicolumn{2}{@{}l}{\textit{Registros técnicos repetidos (tabla completa, 2021--2025)}} \\
+Eventos con registros repetidos / filas que ocupan & $1\,895$ / $4\,439$ \\
+Afectaciones usuario--evento que se duplicarían sin consolidar & $10\,270\,392$ \\
 \addlinespace
-\multicolumn{2}{l}{\textit{Comparación entre construcciones (semanas con falla, $D_{\mathrm{mod}}$)}} \\
-Semanas con el mismo número de eventos en ambas construcciones (\%) & $95{.}5$ \\
-Correlación de Spearman semanal: SAIDI / SAIFI & $0{.}874$ / $0{.}999$ \\
-Razón mediana SAIDI vigente / por evento (rango intercuartílico) & $1{.}80$ ($1{.}00$--$4{.}67$) \\
-Razón entre los totales 2024--2025: SAIDI / SAIFI (vigente / por evento) & $11{.}3$ / $0{.}67$ \\
+\multicolumn{2}{@{}l}{\textit{Eventos múltiples reales (panel, 2024--2025)}} \\
+Combinaciones elemento--día con más de un evento & $499$ \\
+Eventos en esas combinaciones & $1\,057$ \\
+Eventos con igual elemento, desconexión y reconexión & $32$ \\
 \addlinespace
-\multicolumn{2}{l}{\textit{Ordenamiento territorial por cuadrante (totales 2024--2025)}} \\
-Correlación de Spearman: SAIDI / SAIFI & $0{.}974$ / $0{.}999$ \\
-Coincidencia de los 10, 20 y 30 primeros cuadrantes, SAIDI & $8$, $15$ y $25$ \\
-Coincidencia de los 10, 20 y 30 primeros cuadrantes, SAIFI & $9$, $18$ y $28$ \\
-Captura del SAIDI de 2025 por los 10 primeros cuadrantes de 2024 (\%): vigente / por evento & $59{.}6$ / $32{.}4$ \\
+\multicolumn{2}{@{}l}{\textit{Asignación temporal (panel, 2024--2025)}} \\
+Eventos que terminan en una semana posterior a la de inicio & $10{.}6$~\% \\
+Eventos de más de $24$ horas & $24{.}4$~\% \\
+Eventos abiertos al cierre de una semana: mediana / máximo & $42$ / $155$ \\
+Observaciones cuadrante--semana con horas de interrupción sin eventos iniciados & $1\,456$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+En la tabla original, la diferencia entre registros repetidos y eventos múltiples reales es la que explica buena parte de las cifras reportadas en versiones anteriores. Cuando la agregación se hacía desde el panel activo--día, los $2\,444$ eventos de 2024--2025 en combinaciones elemento--día con multiplicidad incluían tanto eventos distintos como filas repetidas de un mismo evento, y las $4\,095\,442$ afectaciones no conservadas (el $36{.}6$~\% de las $11{.}2$~millones de afectaciones de los eventos de la tabla sin consolidar, incluidos los no ubicados) mezclaban ambas situaciones. Tras la consolidación quedan $499$ combinaciones con eventos múltiples reales, y en la construcción adoptada cada uno conserva sus propios usuarios.
+
+\subsection{Cadena de reglas y efecto sobre los niveles}
+
+La Tabla~\ref{tab:cadena_construcciones} cambia una regla a la vez, partiendo de la construcción principal, de modo que cada razón puede atribuirse a una sola decisión. La razón de $12{.}1$ entre los totales del SAIDI del producto de totales y de la construcción principal no es, por tanto, un factor de conversión: combina el efecto de la agregación, que suma términos cruzados entre eventos distintos de la misma semana, con el de la pérdida de usuarios de los eventos múltiples.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Totales 2024--2025 de los indicadores operativos según la construcción (suma sobre las $36\,120$ observaciones cuadrante~$\times$~semana)}
+\label{tab:cadena_construcciones}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Construcción & SAIDI & Razón & SAIFI & Razón \\
+\midrule
+Principal: duración repartida, registros consolidados & $51{.}78$ & $1{.}00$ & $10{.}65$ & $1{.}00$ \\
+Evento completo en la semana de inicio, registros consolidados & $51{.}54$ & $1{.}00$ & $10{.}65$ & $1{.}00$ \\
+Evento completo en la semana de inicio, sin consolidar & $55{.}50$ & $1{.}07$ & $14{.}32$ & $1{.}34$ \\
+Producto de totales desde el panel activo--día (inicial) & $628{.}38$ & $12{.}13$ & $9{.}54$ & $0{.}90$ \\
+\addlinespace
+Principal con la primera reconexión de los registros repetidos & $36{.}47$ & $0{.}70$ & $10{.}65$ & $1{.}00$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\par\vspace{2pt}\footnotesize\raggedright\textit{Nota:} razón frente a la construcción principal. Las horas totales de interrupción son prácticamente iguales en todas las construcciones (entre $984\,906$ y $987\,639$ horas); lo que cambia es cómo se combinan con los usuarios.
+\end{table}
+
+Tres lecturas se desprenden de la tabla. La regla temporal casi no modifica los totales: repartir la duración traslada horas entre semanas, pero conserva la contribución de cada evento. La consolidación de registros repetidos sí importa en la frecuencia: sin ella, el SAIFI se sobrestima en un $34$~\%, porque cada reconexión parcial se contaría como un evento con todos sus usuarios. La elección de la reconexión de los registros repetidos afecta el nivel del SAIDI (un $30$~\% menor con la primera reconexión registrada), pero no el orden territorial: la correlación de Spearman entre los totales por cuadrante de ambas variantes es de $0{.}997$ y coinciden nueve de los diez primeros cuadrantes. Se adopta la última reconexión porque es la que cierra la interrupción para todos los usuarios del evento.
+
+\subsection{Orden semanal y orden territorial}
+
+La Tabla~\ref{tab:orden_construcciones} compara el orden de las observaciones y de los cuadrantes. Una correlación de Spearman cercana a uno indica que dos construcciones ordenan casi igual las semanas o los cuadrantes, pero no que sus niveles coincidan: en SAIFI, por ejemplo, la construcción sin consolidar ordena los cuadrantes casi igual que la principal (Spearman superior a $0{.}999$) aunque sus totales difieren en un tercio.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Concordancia de cada construcción con la construcción principal (2024--2025)}
+\label{tab:orden_construcciones}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Medida & \makecell{Semana de inicio,\\consolidada} & \makecell{Semana de inicio,\\sin consolidar} & \makecell{Producto de\\totales} \\
+\midrule
+Spearman semanal en semanas con falla: SAIDI & $0{.}912$ & $0{.}912$ & $0{.}931$ \\
+Spearman semanal en semanas con falla: SAIFI & $1{.}000$ & $0{.}999$ & $0{.}999$ \\
+Semanas con el mismo número de eventos (\%) & $100{.}0$ & $96{.}1$ & $98{.}9$ \\
+Spearman de los totales por cuadrante: SAIDI & $1{.}000$ & $0{.}999$ & $0{.}974$ \\
+Spearman de los totales por cuadrante: SAIFI & $1{.}000$ & $1{.}000$ & $1{.}000$ \\
+Cuadrantes comunes entre los 10, 20 y 30 primeros: SAIDI & 10, 19, 29 & 10, 16, 28 & 8, 13, 25 \\
+Cuadrantes comunes entre los 10, 20 y 30 primeros: SAIFI & 10, 20, 30 & 9, 19, 29 & 9, 19, 29 \\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Captura de 2025 por los 10 cuadrantes con mayor valor en 2024 (\%); principal: SAIDI $37{.}6$, SAIFI $52{.}6$}} \\
+SAIDI & $30{.}4$ & $32{.}4$ & $59{.}6$ \\
+SAIFI & $52{.}6$ & $59{.}1$ & $53{.}2$ \\
+\addlinespace
+Semanas con SAIDI nulo (\%); principal: $59{.}0$ & $63{.}0$ & $63{.}0$ & $63{.}0$ \\
+Asimetría del SAIDI en semanas con afectación; principal: $13{.}6$ & $109{.}5$ & $107{.}1$ & $22{.}9$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 \end{table}
 
-La comparación tiene tres lecturas. La primera es de \textit{nivel}: el SAIDI vigente multiplica en conjunto por $11$ el SAIDI por evento, porque el producto de totales suma términos cruzados entre eventos distintos, y el SAIFI vigente subestima en un tercio la suma de usuarios afectados, por los usuarios que el panel diario no conserva. Los valores de $\mathrm{SAIDI}_{q,s}$ y $\mathrm{SAIFI}_{q,s}$ del panel vigente se interpretan, por tanto, como índices de severidad relativa para ordenar y anticipar la afectación, y no como horas o interrupciones sumables a los indicadores de la empresa. La segunda es de \textit{orden semanal}: en SAIFI ambas construcciones son prácticamente idénticas fila a fila (Spearman de $0{.}999$), mientras que en SAIDI la concordancia es menor ($0{.}874$), porque el producto de totales crece con el número de eventos de la semana. La tercera es de \textit{orden territorial}: los totales por cuadrante conservan el orden en ambas construcciones (Spearman de $0{.}97$ y $0{.}999$), pero el grupo de cuadrantes prioritarios de SAIDI cambia en dos de los diez primeros y en cinco de los veinte primeros, y la concentración de la afectación es muy distinta: los diez cuadrantes con mayor SAIDI de 2024 capturan el $59{.}6$~\% del SAIDI vigente de 2025, pero solo el $32{.}4$~\% del SAIDI por evento. La priorización territorial no es, por tanto, independiente de la forma del numerador: el núcleo de cuadrantes críticos se mantiene, pero la magnitud de la concentración, y con ella el beneficio esperable de focalizar la intervención, depende de la construcción del indicador. Estas cifras delimitan el alcance de las conclusiones de la Etapa~5, que se obtienen con el panel vigente.
+El orden territorial es robusto a las tres reglas: en todas las construcciones por evento coinciden los diez primeros cuadrantes de SAIDI y la correlación por cuadrante supera $0{.}999$. Lo que no es robusto es el nivel y la concentración. El producto de totales sobrestima la concentración del SAIDI: con él, los diez cuadrantes con mayor SAIDI de 2024 capturan el $59{.}6$~\% del SAIDI de 2025, frente al $37{.}6$~\% con la construcción principal. La regla temporal modifica sobre todo la forma de la distribución semanal: al repartir la duración, los eventos largos dejan de concentrarse en una sola semana y la asimetría del SAIDI semanal cae de cerca de $110$ a $13{.}6$, mientras que la proporción de semanas sin afectación baja del $63{.}0$ al $59{.}0$~\% por las semanas que solo reciben horas de eventos iniciados antes.
+
+\subsection{Efecto sobre los resultados de modelado}
+
+La Tabla~\ref{tab:sens_construccion_modelos} repite la reestimación final de la Etapa~5 (\texttt{Etapa5\_09\_reestimacion\_v3.Rmd}) con cada construcción, con las mismas particiones, familias de modelos y grillas de hiperparámetros. La primera columna es la especificación principal de la Sección~\ref{sec:resultados-etapa5}. Las construcciones alternativas se estimaron con la serie de NDVI interpolada, por lo que su comparación directa es con la última columna, que repite la construcción principal con esa misma serie.
+
+\input{tablas/tab_sens_construccion.tex}
+
+La regla temporal es la que cambia la conclusión sobre la magnitud de SAIDI. Con el evento completo en su semana de inicio, consolidado o no, el modelo FE es significativamente peor que la media del cuadrante ($-1{.}7$ y $-1{.}0$~\%); con el reparto y la misma serie de NDVI, la mejora es del $6{.}2$~\% (valor-p de $0{.}006$). Como los totales y el orden de los cuadrantes apenas cambian entre la construcción principal y la de semana de inicio consolidada (Tablas~\ref{tab:cadena_construcciones} y~\ref{tab:orden_construcciones}), la diferencia proviene de la distribución temporal de las horas: al repartirlas, la semana siguiente a una de afectación alta hereda parte de esa afectación, y el rezago propio la anticipa. En SAIFI, ninguna construcción permite mejorar la media del cuadrante, y la ocurrencia de falla es la misma en todas. El pronóstico incondicional de SAIDI mejora a la media con todas las construcciones (entre el $11{.}6$ y el $19{.}3$~\%), de modo que esa conclusión no depende de la regla elegida. El ajuste del corte transversal de SAIDI sí es sensible a la construcción ($R^2$ de $0{.}360$ a $0{.}519$ dentro de muestra), porque el promedio ponderado de cada cuadrante está dominado por pocos eventos muy largos y su ubicación temporal modifica el peso que reciben; en SAIFI, el ajuste es estable.
+
+La comparación entre la primera y la última columna aísla el efecto de la serie de NDVI. Con el último valor conocido, que solo usa composiciones disponibles en cada semana, las conclusiones no cambian y, si acaso, se refuerzan: FE mejora la media del cuadrante en SAIDI en un $6{.}3$~\% (frente a $6{.}2$~\% con la interpolada; valor-p de $0{.}006$ en ambas), Random Forest supera a la media en un $9{.}6$~\% (valor-p de $0{.}015$, frente a $6{.}8$~\% y $0{.}093$), y el AUC del clasificador sube de $0{.}835$ a $0{.}845$, igual al de la tasa histórica (diferencia de $-0{.}0003$; intervalo de $-0{.}016$ a $0{.}006$). La interpolación lineal, por tanto, no generaba una ventaja artificial, sino que añadía ruido al Random Forest. Por esa razón, y porque es la única que respeta la información disponible al emitir el pronóstico, la serie de último valor conocido es la de la especificación principal.
+
+Los resultados del índice inicial, construido como producto de totales, se conservan en los informes de las versiones anteriores como análisis exploratorio complementario; sus niveles y su concentración no se utilizan para las conclusiones de este trabajo.
 
 \section{Artefactos reproducibles y reportes técnicos}
 \label{app:reportes_tecnicos}
 
-Este apéndice reúne la evidencia de la cuarta pregunta de sistematización. Los \textit{artefactos reproducibles} del proyecto son: (i)~los informes R Markdown de cada etapa, publicados en HTML (Apéndice~\ref{app:informes-html}); (ii)~el repositorio de código \url{https://github.com/esilvas1/DataCollection_Tesis_MCD}, cuyo archivo \texttt{Scripts/README\_reproducibilidad.md} indica el orden de ejecución de cada etapa, los productos que genera y la verificación numérica de la re-estimación; y (iii)~el entorno de ejecución, documentado con las versiones de R y de los paquetes empleados (\texttt{sessionInfo}), con \texttt{requirements.txt} para los scripts de Python y con un \texttt{Dockerfile} basado en la imagen \texttt{rocker/geospatial}; el script \texttt{instalar\_entorno.R} permite además fijar esas versiones en un archivo \texttt{renv.lock} para reconstruir el mismo entorno en otra máquina. Todos los modelos aleatorios usan semilla fija.
+Este apéndice reúne la evidencia de la cuarta pregunta de sistematización. Los \textit{artefactos reproducibles} del proyecto son: (i)~los informes R Markdown de cada etapa, publicados en HTML (Apéndice~\ref{app:informes-html}); (ii)~el repositorio de código \url{https://github.com/esilvas1/DataCollection_Tesis_MCD}, cuyo archivo \texttt{Scripts/README\_reproducibilidad.md} indica el orden de ejecución de cada etapa, los productos que genera y la verificación numérica de la reestimación; y (iii)~el entorno de ejecución, documentado con las versiones de R y de los paquetes empleados (\texttt{sessionInfo}), con \texttt{requirements.txt} para los scripts de Python y con un \texttt{Dockerfile} basado en la imagen \texttt{rocker/geospatial}; el script \texttt{instalar\_entorno.R} permite además fijar esas versiones en un archivo \texttt{renv.lock} para reconstruir el mismo entorno en otra máquina. Todos los modelos aleatorios usan semilla fija.
+
+La Tabla~\ref{tab:mapa_tablas_scripts} vincula las tablas y figuras centrales con el script que las produce y con su salida. Todos los scripts finales leen la ubicación de los datos de la variable de entorno \texttt{UBICACION\_DATA}, el panel de la variable \texttt{PANEL\_V3} y escriben en \texttt{SALIDA\_MEJORAS}, de modo que la misma cadena produce la construcción principal y las sensibilidades cambiando solo el panel de entrada. Los informes preliminares \texttt{Etapa5\_01} y \texttt{Etapa5\_02} documentan el desarrollo de los modelos, pero ninguna cifra de la Sección~\ref{sec:resultados-etapa5} proviene de ellos. La muestra sintética descrita en la Sección~\ref{sec:etica_datos} permite comprobar que el flujo se ejecuta; para los análisis de eventos abiertos, conteo y robustez (\texttt{Etapa5\_13} y \texttt{Etapa5\_14}), \texttt{generar\_eventos\_sinteticos.R} añade tablas sintéticas de eventos, de ubicación de elementos y de usuarios totales, y la ejecución se activa con la variable \texttt{SINTETICA=1}; las cifras reales solo pueden comprobarse con los datos autorizados de la empresa, con la ejecución en R~4.3.3 y semilla fija ($123$) que se documenta en el repositorio.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Correspondencia entre las tablas y figuras centrales y los scripts que las producen}
+\label{tab:mapa_tablas_scripts}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{4.0cm}@{}}
+\toprule
+Tablas y figuras & Script & Salida \\
+\midrule
+Tablas~\ref{tab:conciliacion_eventos}, \ref{tab:ejemplos_reparto} y~\ref{tab:diagnostico_eventos} & \texttt{Etapa2\_15\_panel\_repartido.Rmd} & \texttt{resultados\_etapa2\_15.rds}; panel \texttt{data\_final\_modelo\_cuadrantes\_repartido.rds} \\
+Tablas~\ref{tab:cadena_construcciones} y~\ref{tab:orden_construcciones} & \texttt{Etapa2\_16\_comparacion\_construcciones.R} & \texttt{comparacion\_construcciones.csv} \\
+Tablas~\ref{tab:flujo_muestra}--\ref{tab:origen_movil}, \ref{tab:ocurrencia}, \ref{tab:topk}, \ref{tab:pronostico_incondicional}, \ref{tab:espaciales}, \ref{tab:cross_section_saidi} y~\ref{tab:cross_section_saifi}; Figuras~\ref{fig:tuning_rf}, \ref{fig:calibracion_ocurrencia}, \ref{fig:saidi_rf_imp}--\ref{fig:saifi_pred_obs} & \texttt{Etapa5\_09\_reestimacion\_v3.Rmd} con el panel de NDVI disponible; tablas \LaTeX{} con \texttt{Etapa5\_10\_tablas\_tesis.R} & \texttt{resultados\_etapa5\_09\_ndvi\_locf.rds} \\
+Tabla~\ref{tab:clima_extremo} & \texttt{Etapa4\_03\_clima\_extremos.Rmd} & \texttt{resultados\_etapa4\_03.rds} \\
+Tabla~\ref{tab:sensibilidad_w} & \texttt{Etapa5\_08\_sensibilidad\_W.Rmd} & \texttt{sensibilidad\_W.csv} \\
+Tabla~\ref{tab:descomposicion_saidi} & \texttt{Etapa5\_06\_descomposicion\_saidi.Rmd} & \texttt{resultados\_etapa5\_06.rds} \\
+Tabla~\ref{tab:captura_ranking} y Figura~\ref{fig:captura_ranking} & \texttt{Etapa5\_04\_validacion\_priorizacion.Rmd} & \texttt{tabla\_captura\_ranking.csv} \\
+Tabla~\ref{tab:prioridad_a} & \texttt{Etapa6\_01\_reporte\_priorizacion.Rmd} & \texttt{priorizacion\_cuadrantes.csv} \\
+Tabla~\ref{tab:sens_construccion_modelos} & \texttt{Etapa5\_09\_reestimacion\_v3.Rmd} con cada panel; \texttt{Etapa5\_11\_tabla\_sensibilidades.R} & \texttt{resultados\_etapa5\_09\_<panel>.rds} \\
+Disponibilidad del NDVI (Sección~\ref{sec:disponibilidad_ndvi}) & \texttt{Etapa4\_04\_ndvi\_disponibilidad.R} & panel \texttt{..\_ndvi\_locf.rds} \\
+Tablas~\ref{tab:generalizacion}, \ref{tab:mas_alla_tamano} y~\ref{tab:escalas_agregacion} & \texttt{Etapa5\_12\_generalizacion\_escalas.R} & \texttt{resultados\_etapa5\_12.rds} \\
+Tablas~\ref{tab:sesgo_georreferenciacion}, \ref{tab:arrastre} y~\ref{tab:conteo} & \texttt{Etapa5\_13\_respuesta\_jurados.R} y \texttt{Etapa5\_13b\_dos\_partes\_bn.R} & \texttt{resultados\_etapa5\_13.rds}, \texttt{resultados\_etapa5\_13b.rds} \\
+Tabla~\ref{tab:captura_ic}, filas por familia de la Tabla~\ref{tab:arrastre} y filas de la binomial negativa de la Tabla~\ref{tab:topk} & \texttt{Etapa5\_14\_robustez\_operativa.R} y \texttt{Etapa5\_14b\_separado\_familia.R} & \texttt{resultados\_etapa5\_14.rds}, \texttt{resultados\_etapa5\_14b.rds} \\
+Tablas~\ref{tab:ext_durbin}--\ref{tab:ext_sintesis} (Apéndice~\ref{app:extensiones}) & \texttt{Etapa5\_15\_extensiones.R} y \texttt{Etapa5\_15b\_hurdle\_conjunto.R} & \texttt{resultados\_etapa5\_15\_<partes>.rds}, \texttt{resultados\_etapa5\_15b.rds} \\
+\bottomrule
+\end{tabularx}
+\end{table}
 
 Los \textit{reportes técnicos} alineados con los entregables del proyecto son tres:
 \begin{enumerate}
@@ -454,7 +550,7 @@ Los \textit{reportes técnicos} alineados con los entregables del proyecto son t
     \item \textit{Reporte técnico de variables relevantes y priorización territorial}: ranking de los cuadrantes con mayor contribución esperada a SAIDI y SAIFI, variables que la explican y acciones de gestión asociadas (mantenimiento, poda e inversión), orientado al uso operativo y al seguimiento de la meta regulatoria (\href{\urlEtapaSeisUno}{informe HTML}; Apéndice~\ref{app:html-etapa6-01}).
 \end{enumerate}
 
-El reporte de priorización muestra que la afectación operativa está muy concentrada: $6$ de los $344$ cuadrantes ($1{.}7$~\%) acumulan la mitad del SAIDI operativo de 2024--2025 y $30$ cuadrantes acumulan el $80$~\%; para SAIFI, la mitad se concentra en $9$ cuadrantes y el $80$~\% en $41$. Con ese criterio, $10$ cuadrantes quedan en prioridad~A (los que acumulan el primer $50$~\% de SAIDI o de SAIFI), $37$ en prioridad~B (hasta el $80$~\%) y $297$ en seguimiento. La concentración del SAIDI es menor cuando el indicador se reconstruye evento a evento (Apéndice~\ref{app:robustez_indicador}). La Tabla~\ref{tab:prioridad_a} lista los cuadrantes de prioridad~A. La probabilidad semanal de falla del clasificador está razonablemente calibrada: en el decil de mayor probabilidad la tasa observada de falla en el periodo de prueba es del $90{.}6$~\%, frente al $2{.}2$~\% en el decil más bajo. Este orden es un insumo para un prototipo de priorización; su utilidad operativa debe evaluarse con listas emitidas semana a semana bajo un presupuesto de atención definido.
+El reporte de priorización, recalculado con la construcción principal de los indicadores, muestra que la afectación está concentrada, aunque menos en SAIDI que en SAIFI: $21$ de los $344$ cuadrantes ($6{.}1$~\%) acumulan la mitad del SAIDI operativo de 2024--2025 y $79$ el $80$~\%; para SAIFI, la mitad se concentra en $9$ cuadrantes y el $80$~\% en $38$. Con ese criterio, $23$ cuadrantes quedan en prioridad~A (los que acumulan el primer $50$~\% de SAIDI o de SAIFI), $57$ en prioridad~B (hasta el $80$~\%) y $264$ en seguimiento. El primer cuadrante por SAIDI (149) ocupa el puesto $18$ en SAIFI: su peso proviene de interrupciones de duración excepcional, lo que ilustra la sensibilidad del SAIDI por evento a los eventos muy largos. La Tabla~\ref{tab:prioridad_a} lista los cuadrantes de prioridad~A. La probabilidad semanal de falla del clasificador del reporte, estimado con el NDVI disponible al emitir el pronóstico (AUC de $0{.}842$ en el periodo de prueba), está razonablemente calibrada: en el decil de mayor probabilidad la tasa observada de falla es del $91{.}1$~\%, frente al $1{.}3$~\% en el decil más bajo. Este orden es un insumo para un prototipo de priorización; su utilidad operativa debe evaluarse con listas emitidas semana a semana bajo un presupuesto de atención definido.
 
 \begin{table}[!htbp]
 \centering
@@ -462,20 +558,33 @@ El reporte de priorización muestra que la afectación operativa está muy conce
 \caption{Cuadrantes de prioridad A según su participación en la afectación de 2024--2025}
 \label{tab:prioridad_a}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{r l r r r r r}
+\begin{tabular}{r r r r r r}
 \toprule
-\textbf{Cuadrante} & \textbf{Municipio} & \textbf{Rango SAIDI} & \textbf{\% SAIDI} & \textbf{Rango SAIFI} & \textbf{\% SAIFI} & \textbf{P(falla) semanal} \\
+\textbf{Cuadrante} & \textbf{Rango SAIDI} & \textbf{\% SAIDI} & \textbf{Rango SAIFI} & \textbf{\% SAIFI} & \textbf{P(falla) semanal} \\
 \midrule
-117 & Cúcuta     & 1  & 30.5 & 1  & 17.7 & 98~\% \\
-107 & Los Patios & 2  & 7.0  & 2  & 7.9  & 94~\% \\
-296 & Tibú       & 3  & 4.0  & 8  & 2.5  & 61~\% \\
-116 & Cúcuta     & 4  & 3.4  & 6  & 3.3  & 92~\% \\
-126 & Cúcuta     & 5  & 3.0  & 4  & 4.2  & 97~\% \\
-198 & Cúcuta     & 6  & 2.4  & 10 & 2.3  & 71~\% \\
-310 & Tibú       & 9  & 1.8  & 3  & 5.6  & 75~\% \\
-203 & Aguachica  & 11 & 1.7  & 5  & 3.9  & 87~\% \\
-38  & Pamplona   & 18 & 1.1  & 9  & 2.4  & 84~\% \\
-190 & Ocaña      & 42 & 0.4  & 7  & 2.6  & 54~\% \\
+149 & 1 & 13.8 & 18 & 1.1 & 68~\% \\
+117 & 2 & 8.8 & 1 & 17.7 & 98~\% \\
+107 & 3 & 3.0 & 2 & 7.6 & 97~\% \\
+310 & 4 & 2.7 & 3 & 5.5 & 77~\% \\
+116 & 5 & 2.4 & 6 & 3.3 & 89~\% \\
+203 & 6 & 2.4 & 4 & 4.8 & 92~\% \\
+126 & 7 & 2.0 & 5 & 4.1 & 97~\% \\
+198 & 8 & 1.7 & 10 & 2.5 & 71~\% \\
+296 & 9 & 1.6 & 7 & 2.8 & 69~\% \\
+66 & 10 & 1.5 & 13 & 1.7 & 96~\% \\
+274 & 11 & 1.2 & 15 & 1.4 & 78~\% \\
+297 & 12 & 1.1 & 23 & 0.8 & 93~\% \\
+199 & 13 & 1.1 & 27 & 0.7 & 72~\% \\
+182 & 14 & 1.0 & 38 & 0.5 & 81~\% \\
+38 & 15 & 1.0 & 11 & 2.2 & 85~\% \\
+179 & 16 & 1.0 & 92 & 0.1 & 68~\% \\
+64 & 17 & 0.9 & 77 & 0.2 & 82~\% \\
+210 & 18 & 0.9 & 71 & 0.2 & 80~\% \\
+309 & 19 & 0.9 & 98 & 0.1 & 49~\% \\
+329 & 20 & 0.9 & 19 & 1.1 & 39~\% \\
+189 & 21 & 0.9 & 16 & 1.4 & 95~\% \\
+282 & 24 & 0.8 & 8 & 2.8 & 87~\% \\
+190 & 33 & 0.7 & 9 & 2.5 & 61~\% \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -543,7 +652,7 @@ Esta sección presenta, con todas las columnas y divididas en los bloques temát
     \label{tab:muestra_consolidado_final_3}
     \begin{tabular}{l l r r r r}
     \toprule
-    \textbf{Id activo} & \textbf{Fecha día} & \textbf{Hum. rel.} & \textbf{Temp. min.} & \textbf{Temp. max.} & \textbf{Precip.} \\
+    \textbf{Id activo} & \textbf{Fecha día} & \textbf{Hum. rel.} & \textbf{Temp. mín.} & \textbf{Temp. máx.} & \textbf{Precip.} \\
     \midrule
     AASW4819 & 01/01/2021 & 78.91 & 20.06 & 29.98 & 3.19 \\
     1T12452  & 01/01/2021 & 75.79 & 20.27 & 30.90 & 1.31 \\
@@ -614,7 +723,7 @@ Esta sección presenta, con todas las columnas y divididas en los bloques temát
     \label{tab:muestra_semanal_cuadrante_2}
     \begin{tabular}{r l r r r}
     \toprule
-    \textbf{Id cuad.} & \textbf{Semana} & \textbf{Temp. med.} & \textbf{Temp. max.} & \textbf{Temp. min.} \\
+    \textbf{Id cuad.} & \textbf{Semana} & \textbf{Temp. med.} & \textbf{Temp. máx.} & \textbf{Temp. mín.} \\
     \midrule
       1 & 28/12/2020 & 13.6 & 19.8 &  6.2 \\
       1 & 04/01/2021 & 12.8 & 18.5 &  5.8 \\
@@ -673,7 +782,7 @@ Esta sección presenta, con todas las columnas y divididas en los bloques temát
     \end{tabular}
     \end{table}
 
-\noindent\textit{Nota:} las filas de las Tablas~\ref{tab:muestra_semanal_cuadrante_1} a~\ref{tab:muestra_semanal_cuadrante_4} corresponden al mismo conjunto de observaciones en el mismo orden. Cadena de unidades de continuidad: panel diario en minutos (\texttt{DURACION\_min}) $\rightarrow$ conversión \texttt{/60} $\rightarrow$ \texttt{duracion\_total} semanal en horas.
+\noindent\textit{Nota:} las filas de las Tablas~\ref{tab:muestra_semanal_cuadrante_1} a~\ref{tab:muestra_semanal_cuadrante_4} corresponden al mismo conjunto de observaciones en el mismo orden. Cadena de unidades de continuidad: el panel diario registra la duración en minutos (\texttt{DURACION\_min}), que se divide por $60$ para obtener \texttt{duracion\_total} semanal en horas.
 
 \section{Figuras complementarias de completitud, extremos y localización territorial}
 \label{app:figuras-eda-complementarias}
@@ -994,13 +1103,13 @@ En síntesis, las temperaturas (y, en sentido opuesto, el viento) concentran el 
 \toprule
 \textbf{Variable} & \textbf{PC1} & \textbf{PC2} & \textbf{PC3} \\
 \midrule
-\texttt{temp\_media\_semana}    &  0.45 & $-0.07$ & $-0.22$ \\
-\texttt{temp\_max\_semana}      &  0.43 & $-0.12$ & $-0.28$ \\
-\texttt{temp\_min\_semana}      &  0.43 &  0.11  & $-0.10$ \\
-\texttt{humedad\_media\_semana} & $-0.33$ &  0.51  &  0.32  \\
-\texttt{viento\_medio\_semana}  & $-0.40$ & $-0.33$ & $-0.37$ \\
-\texttt{viento\_max\_semana}    & $-0.39$ & $-0.33$ & $-0.43$ \\
-\texttt{precip\_total\_semana}  & $-0.08$ &  0.70  & $-0.66$ \\
+\texttt{temp\_media\_semana}    &  0.45 & $-0{.}07$ & $-0{.}22$ \\
+\texttt{temp\_max\_semana}      &  0.43 & $-0{.}12$ & $-0{.}28$ \\
+\texttt{temp\_min\_semana}      &  0.43 &  0.11  & $-0{.}10$ \\
+\texttt{humedad\_media\_semana} & $-0{.}33$ &  0.51  &  0.32  \\
+\texttt{viento\_medio\_semana}  & $-0{.}40$ & $-0{.}33$ & $-0{.}37$ \\
+\texttt{viento\_max\_semana}    & $-0{.}39$ & $-0{.}33$ & $-0{.}43$ \\
+\texttt{precip\_total\_semana}  & $-0{.}08$ &  0.70  & $-0{.}66$ \\
 \bottomrule
 \end{tabular}
 
@@ -1023,8 +1132,8 @@ PC1 concentra el $83{.}8$~\% de la varianza, con cargas elevadas y del mismo sig
 \textbf{Variable} & \textbf{PC1} & \textbf{PC2} \\
 \midrule
 \texttt{n\_eventos}            & 0.52 &  0.09 \\
-\texttt{usuarios\_afectados}  & 0.53 & $-0.33$ \\
-\texttt{elementos\_afectados} & 0.50 & $-0.48$ \\
+\texttt{usuarios\_afectados}  & 0.53 & $-0{.}33$ \\
+\texttt{elementos\_afectados} & 0.50 & $-0{.}48$ \\
 \texttt{duracion\_total}      & 0.45 &  0.81 \\
 \bottomrule
 \end{tabular}
@@ -1057,3 +1166,173 @@ PC1 concentra el $83{.}8$~\% de la varianza, con cargas elevadas y del mismo sig
 \caption{Figuras del PCA exploratorio climático y operativo.}
 \label{fig:grid_pca}
 \end{figure}
+
+\section{Desarrollo de las líneas de trabajo futuro con los datos disponibles}
+\label{app:extensiones}
+
+Varias de las líneas de trabajo futuro identificadas al cierre del proyecto no requerían información nueva y pudieron desarrollarse con el mismo panel, la misma partición temporal y las mismas predictoras \emph{ex ante} de la Etapa~5. Este apéndice presenta esos desarrollos, producidos con los scripts \texttt{Etapa5\_15\_extensiones.R} y \texttt{Etapa5\_15b\_hurdle\_conjunto.R}. Como en la Sección~\ref{sec:resultados_conteo}, los modelos se especificaron después de la primera evaluación: sus parámetros se estimaron solo con el entrenamiento, pero su comparación sobre las $16$ semanas de prueba es evidencia complementaria y no una prueba independiente. Salvo que se indique otra cosa, los contrastes son de Diebold--Mariano semanales ($T=16$) y los intervalos de la mejora porcentual provienen del remuestreo por bloques de tres semanas.
+
+\subsection{Dependencia espacio-temporal formal}
+\label{app:ext_espacio_tiempo}
+
+\textit{Corte transversal.} El modelo de Durbin espacial (SDM) añade al SAR los rezagos espaciales de las predictoras, $\mathbf{W}\mathbf{X}$, y permite que las características de los cuadrantes vecinos afecten la afectación propia. Con la misma matriz de contigüidad y las mismas diez predictoras del corte transversal (Sección~\ref{sec:resultados_corte_transversal}), el SDM no mejora a los modelos anidados (Tabla~\ref{tab:ext_durbin}). Las pruebas de razón de verosimilitudes no rechazan que los diez coeficientes de $\mathbf{W}\mathbf{X}$ sean nulos (valor-p de $0{.}170$ en SAIDI y de $0{.}104$ en SAIFI) ni la restricción de factor común que reduce el SDM al SEM ($0{.}148$ y $0{.}200$); el AIC empeora en ambos indicadores, y el $R^2$ de la validación espacial por franjas baja de $0{.}309$ a $0{.}265$ en SAIDI y apenas cambia en SAIFI ($0{.}750$ y $0{.}755$). Entre los efectos indirectos, solo el de la proporción de usuarios no residenciales en SAIDI y el de la proporción de transformadores en SAIFI son distintos de cero al $5$~\%, sin un patrón que sugiera derrames sistemáticos. La conclusión de la Sección~\ref{sec:resultados_corte_transversal} se mantiene: la dependencia espacial del nivel de afectación queda explicada por las características propias de cada cuadrante, y el OLS es suficiente.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Modelo de Durbin espacial en el corte transversal ($N=344$ cuadrantes)}
+\label{tab:ext_durbin}
+\begin{tabularx}{\textwidth}{@{}Xrr@{}}
+\toprule
+Medida & SAIDI & SAIFI \\
+\midrule
+AIC del OLS & $-2\,848{.}6$ & $-4\,178{.}5$ \\
+AIC del SAR & $-2\,847{.}9$ & $-4\,176{.}6$ \\
+AIC del SEM & $-2\,847{.}4$ & $-4\,179{.}0$ \\
+AIC del SDM & $-2\,842{.}0$ & $-4\,172{.}4$ \\
+$\rho$ del SDM & $-0{.}128$ & $-0{.}178$ \\
+Valor-p, SDM frente a SAR ($\boldsymbol{\theta}=\mathbf{0}$; $10$ g.l.) & $0{.}170$ & $0{.}104$ \\
+Valor-p, SDM frente a SEM (factor común; $10$ g.l.) & $0{.}148$ & $0{.}200$ \\
+$R^2$ de validación espacial, OLS & $0{.}309$ & $0{.}750$ \\
+$R^2$ de validación espacial, SDM & $0{.}265$ & $0{.}755$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textit{Panel semanal.} Para integrar la dependencia espacial contemporánea con la persistencia temporal en un solo modelo, se estimó un panel espacial dinámico con efectos fijos de cuadrante:
+\begin{equation}
+\begin{aligned}
+    \log(1+Y_{q,s}) &= \rho \sum_{j} w_{qj}\log(1+Y_{j,s}) + \gamma \log(1+Y_{q,s-1}) \\
+    &\quad + \theta \sum_{j} w_{qj}\log(1+Y_{j,s-1}) + \mathbf{x}_{q,s-1}^{\prime}\boldsymbol{\beta} + \alpha_q + \varepsilon_{q,s},
+\end{aligned}
+\label{eq:panel_espacial_dinamico}
+\end{equation}
+donde:
+\begin{itemize}
+    \item $w_{qj}$ es el elemento de la matriz de contigüidad \emph{queen} estandarizada por filas;
+    \item $\rho$ mide la dependencia espacial contemporánea, $\gamma$ la persistencia propia y $\theta$ la difusión espacio-temporal desde los vecinos;
+    \item $\mathbf{x}_{q,s-1}$ son las variables de clima, vegetación y sismicidad rezagadas de la Tabla~\ref{tab:particion_variables_modelado}, y $\alpha_q$ el efecto fijo del cuadrante.
+\end{itemize}
+El modelo se estimó por máxima verosimilitud concentrada sobre el panel completo de entrenamiento ($29\,240$ observaciones en $85$ semanas), y el pronóstico de cada semana de prueba se obtuvo de su forma reducida, $(\mathbf{I}-\rho\mathbf{W})^{-1}(\boldsymbol{\alpha}+\mathbf{X}_{s}\boldsymbol{\beta})$, que solo usa información disponible al cierre de la semana anterior. La dependencia contemporánea es significativa pero pequeña: $\rho=0{.}076$ (error estándar de $0{.}010$) en SAIDI y $0{.}052$ ($0{.}011$) en SAIFI, con razones de verosimilitudes de $52{.}9$ y $23{.}8$ frente a $\rho=0$. Su aporte al pronóstico es nulo: en las $5\,504$ observaciones de prueba, el error del modelo con $\rho$ coincide con el del mismo modelo sin término contemporáneo hasta la cuarta cifra significativa ($0{.}006009$ en SAIDI y $0{.}001655$ en SAIFI, en escala logarítmica; valores-p de $0{.}563$ y $0{.}168$), y ambos mejoran a la media del cuadrante en un $8{.}9$~\% en SAIDI y no la mejoran en SAIFI. La dependencia espacial que muestra el índice de Moran se refleja, por tanto, en el nivel de cada cuadrante, que el efecto fijo ya absorbe, y no en las fluctuaciones semanales que interesa anticipar.
+
+\subsection{Eventos recurrentes}
+\label{app:ext_recurrentes}
+
+Las fallas de un cuadrante son eventos recurrentes, y su historia reciente podría anticipar la siguiente mejor que la tasa media. Se estimaron dos especificaciones. La primera es un modelo de Andersen--Gill en tiempo calendario: cada cuadrante aporta un proceso de conteo con intervalos que se cortan en cada falla y al inicio de cada semana, cuando se actualizan las covariables; el entrenamiento suma $56\,836$ intervalos y $27\,598$ fallas, con errores estándar robustos por cuadrante. La segunda es un modelo de riesgo en tiempo discreto, la binomial negativa con nivel histórico de la Sección~\ref{sec:resultados_conteo} o un logit, al que se añaden el logaritmo de las semanas transcurridas desde la última falla, un indicador de cuadrante sin fallas previas en el panel y el número de semanas con falla en las cuatro y en las doce semanas anteriores.
+
+La historia de fallas es muy significativa dentro de muestra: en la binomial negativa, las cuatro variables mejoran la log-verosimilitud del entrenamiento en $443$ unidades (razón de verosimilitudes de $886{.}6$), y en el modelo de Andersen--Gill el riesgo crece un $18$~\% por cada semana con falla en las doce anteriores y disminuye con el tiempo transcurrido desde la última. Fuera de muestra, en cambio, el aporte es marginal (Tabla~\ref{tab:ext_recurrentes}): el AUC pasa de $0{.}853$ a $0{.}856$ y el puntaje de Brier mejora en un $0{.}7$~\% (valor-p de $0{.}353$). El modelo de Andersen--Gill ordena casi igual ($0{.}849$), pero con un riesgo base constante sobrestima la probabilidad media ($0{.}534$ frente a una tasa observada de $0{.}402$) y empeora el puntaje de Brier. La razón es la misma que en el resto de la Etapa~5: la historia de fallas de un cuadrante describe sobre todo su nivel, que el nivel histórico ya contiene, y añade poco sobre cuál semana concreta fallará.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Ocurrencia de falla con la historia de fallas del cuadrante (prueba: $N=5\,504$ observaciones, $T=16$ semanas)}
+\label{tab:ext_recurrentes}
+\begin{tabularx}{\textwidth}{@{}Xrrr@{}}
+\toprule
+Modelo & AUC & Brier & Probabilidad media \\
+\midrule
+Tasa histórica del cuadrante & $0{.}845$ & $0{.}158$ & $0{.}375$ \\
+Binomial negativa con nivel histórico & $0{.}853$ & $0{.}154$ & $0{.}377$ \\
+Binomial negativa con historia de fallas & $0{.}856$ & $0{.}151$ & $0{.}407$ \\
+Riesgo en tiempo discreto (logit) con historia de fallas & $0{.}856$ & $0{.}151$ & $0{.}410$ \\
+Andersen--Gill con riesgo base medio & $0{.}849$ & $0{.}175$ & $0{.}534$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+\textit{Nota:} la tasa observada de semanas con falla en la prueba es $0{.}402$.
+\end{minipage}
+\end{table}
+
+\subsection{Duración residual con riesgos proporcionales}
+\label{app:ext_cox}
+
+El pronóstico del arrastre usa la duración residual de Kaplan--Meier por familia de elemento (Sección~\ref{sec:resultados_arrastre}). Como extensión, se estimó un modelo de riesgos proporcionales de Cox estratificado por familia, con covariables conocidas al inicio de la interrupción: el logaritmo de los usuarios afectados, si el evento inicia de noche o en fin de semana, la lluvia y el viento máximo del día en el cuadrante, y la densidad de terminales, la proporción de usuarios de estrato~1 y el logaritmo de la longitud de red del cuadrante. Con $33\,709$ eventos de entrenamiento ($98$ censurados), el índice de concordancia es de $0{.}666$. Las interrupciones más grandes, las que ocurren en cuadrantes de red extensa y las diurnas terminan antes (razones de riesgo de $1{.}25$ por unidad del logaritmo de usuarios, $1{.}42$ por unidad del logaritmo de la longitud y $0{.}77$ para los eventos nocturnos), lo que es coherente con una atención prioritaria de los eventos de mayor alcance y con menor disponibilidad de cuadrillas en la noche.
+
+El supuesto de riesgos proporcionales se rechaza para todas las covariables (prueba global de residuos de Schoenfeld de $806{.}9$ con $8$ g.l.), y esa violación se nota en la calibración: el factor que iguala horas observadas y pronosticadas en el entrenamiento es de $1{.}65$, frente a $0{.}96$ con Kaplan--Meier por familia, porque los efectos que se estiman sobre todo con eventos cortos no se trasladan a los eventos que siguen abiertos al cierre de la semana, que son los largos. Aun así, el modelo de Cox ordena mejor el arrastre (correlación de $0{.}807$ frente a $0{.}765$) y su error es menor que el de Kaplan--Meier por familia, aunque sin significancia: con el factor de calibración del entrenamiento, la mejora es del $22{.}4$~\% (valor-p de $0{.}335$; intervalo de $-17{.}1$ a $45{.}1$~\%). Combinado con el componente de eventos nuevos, el pronóstico separado del SAIDI con arrastre de Cox mejora en un $2{.}3$~\% al que usa Kaplan--Meier por familia (valor-p de $0{.}203$), en un $1{.}8$~\% al Tweedie (valor-p de $0{.}099$) y en un $23{.}4$~\% a la media del cuadrante. El resultado indica que las covariables del evento contienen información útil sobre su duración, pero que su aprovechamiento requiere un modelo con efectos que varíen con el tiempo transcurrido, por ejemplo coeficientes dependientes del tiempo o un modelo de tiempo de falla acelerado.
+
+\subsection{Términos estacionales}
+\label{app:ext_armonicos}
+
+Se añadieron dos pares de armónicos de la semana del año, $\sin(2\pi k\,w_s/52{.}18)$ y $\cos(2\pi k\,w_s/52{.}18)$ con $k=1,2$, al modelo de ocurrencia (binomial negativa con nivel histórico) y a los modelos de magnitud con efectos fijos. El resultado difiere entre componentes (Tabla~\ref{tab:ext_armonicos}). En la ocurrencia, la estacionalidad es marcada: los armónicos son conjuntamente significativos en el entrenamiento (razón de verosimilitudes de $1\,383{.}5$ con $4$ g.l.), el AUC de prueba sube de $0{.}853$ a $0{.}866$ y el puntaje de Brier mejora en un $2{.}6$~\% (valor-p de $0{.}030$; intervalo de $0{.}5$ a $4{.}2$~\%). En la magnitud, los armónicos son significativos dentro de muestra pero no mejoran el pronóstico: en SAIDI el error aumenta un $0{.}5$~\% (valor-p de $0{.}015$) y en SAIFI no cambia. La frecuencia de fallas sigue, por tanto, el ciclo anual de lluvias, mientras que la severidad de cada semana con falla no lo hace. Como el entrenamiento cubre menos de dos ciclos anuales y la prueba solo los meses de septiembre a diciembre, este resultado debe confirmarse con un periodo de prueba que cubra el año completo antes de incorporar los armónicos a la especificación operativa.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Efecto de los armónicos de la semana del año (prueba, $T=16$ semanas)}
+\label{tab:ext_armonicos}
+\begin{tabularx}{\textwidth}{@{}Xrrrr@{}}
+\toprule
+Componente (métrica) & $N$ & Sin armónicos & Con armónicos & Valor-p \\
+\midrule
+Ocurrencia (AUC) & $5\,504$ & $0{.}853$ & $0{.}866$ & $0{.}030$ \\
+Magnitud de SAIDI (RMSE) & $2\,212$ & $0{.}00900$ & $0{.}00905$ & $0{.}015$ \\
+Magnitud de SAIFI (RMSE) & $2\,212$ & $0{.}00260$ & $0{.}00261$ & $0{.}987$ \\
+\bottomrule
+\end{tabularx}
+
+\vspace{2pt}
+\begin{minipage}{0.92\textwidth}\footnotesize
+\textit{Nota:} la ocurrencia se modela con la binomial negativa con nivel histórico y la magnitud con efectos fijos de cuadrante. El valor-p es el de la prueba de Diebold--Mariano semanal sobre el puntaje de Brier en la ocurrencia y sobre el error cuadrático en la magnitud (escala logarítmica).
+\end{minipage}
+\end{table}
+
+\subsection{Modelo de dos partes estimado de forma conjunta}
+\label{app:ext_hurdle}
+
+El esquema de dos partes de la Etapa~5 estima por separado la ocurrencia y la magnitud y las combina de forma multiplicativa, sin modelar la dependencia entre ambas. Como extensión, se estimó un modelo de dos partes conjunto (\emph{hurdle} log-normal) en el que la probabilidad de una semana sin afectación y la magnitud de las semanas con afectación tienen cada una un efecto aleatorio de cuadrante, y ambos efectos se correlacionan libremente:
+\begin{equation}
+\begin{aligned}
+    P(Y_{q,s}=0) &= \pi_{q,s}, \qquad \operatorname{logit}(\pi_{q,s}) = \mathbf{x}_{q,s}^{\prime}\boldsymbol{\delta} + u_q, \\
+    \log Y_{q,s} \mid Y_{q,s}>0 &\sim \mathcal{N}\!\left(\mathbf{z}_{q,s}^{\prime}\boldsymbol{\beta} + v_q,\; \sigma^2\right), \qquad (u_q, v_q)^{\prime} \sim \mathcal{N}\!\left(\mathbf{0}, \boldsymbol{\Sigma}\right),
+\end{aligned}
+\label{eq:hurdle_conjunto}
+\end{equation}
+donde:
+\begin{itemize}
+    \item $\mathbf{x}_{q,s}$ son las predictoras del clasificador de ocurrencia y $\mathbf{z}_{q,s}$ las del modelo de magnitud, estandarizadas con el entrenamiento;
+    \item $u_q$ y $v_q$ son los efectos aleatorios del cuadrante en cada parte, y $\boldsymbol{\Sigma}$ su matriz de covarianzas, cuya correlación $r_{uv}$ mide la dependencia entre la frecuencia y la magnitud de la afectación de cada cuadrante;
+    \item el pronóstico es $E(Y_{q,s}) = (1-\pi_{q,s})\exp\!\left(\mathbf{z}_{q,s}^{\prime}\boldsymbol{\beta} + v_q + \sigma^2/2\right)$.
+\end{itemize}
+El modelo se estimó por métodos bayesianos (\texttt{brms} y Stan) sobre las $29\,240$ observaciones de entrenamiento, con dos cadenas de $1\,000$ iteraciones, la mitad de calentamiento, y distribuciones a priori normales con desviación de $2$ para los coeficientes; el $\hat{R}$ máximo fue de $1{.}02$, aunque el tamaño efectivo de algunas varianzas de los efectos aleatorios es bajo, por lo que las cifras deben leerse como indicativas.
+
+La dependencia existe y es importante: la correlación entre los efectos de cuadrante es de $-0{.}587$ (intervalo de credibilidad del $95$~\% de $-0{.}684$ a $-0{.}461$). Como $u_q$ actúa sobre la probabilidad de \emph{no} tener afectación, el signo negativo indica que los cuadrantes que fallan con más frecuencia son también los que registran interrupciones de mayor magnitud. Esa dependencia, sin embargo, no mejora el pronóstico semanal. En las $5\,504$ observaciones de prueba, el error cuadrático del modelo conjunto es de $0{.}00612$, un $13{.}3$~\% menor que el de la media del cuadrante (valor-p $<0{.}001$), pero un $5{.}2$~\% mayor que el del esquema de dos partes estimado por separado (valor-p de $0{.}190$), un $11{.}2$~\% mayor que el del Tweedie (valor-p de $0{.}017$) y un $10{.}6$~\% mayor que el del pronóstico separado con arrastre por familia (valor-p de $0{.}036$); la parte de ocurrencia alcanza un AUC de $0{.}848$. Dos razones lo explican. La dependencia opera entre cuadrantes, en el nivel de afectación de cada uno, que el efecto fijo del modelo de magnitud y el nivel histórico del modelo de ocurrencia ya capturan por separado. Y la retransformación de la media log-normal, con $\hat\sigma=1{.}57$, amplifica los errores de la escala logarítmica y sobrestima el SAIDI (sesgo medio de $1{.}7\times10^{-4}$, frente a $-3{.}1\times10^{-5}$ del esquema separado con retransformación de Duan).
+
+\subsection{Cota superior del ajuste con información posterior}
+\label{app:ext_ablacion}
+
+Para dimensionar el costo de la restricción \emph{ex ante}, se reestimó el modelo de magnitud con efectos fijos añadiendo el bloque de impacto posterior excluido por diseño (Tabla~\ref{tab:particion_variables_modelado}): el logaritmo de los usuarios afectados y el de los elementos afectados en la misma semana. Esta especificación no es utilizable en operación, porque esas cantidades solo se conocen cuando el evento ya ocurrió; su error es una cota inferior del alcanzable con el resto de las predictoras. En las $2\,212$ observaciones cuadrante--semana con falla de la prueba, el bloque posterior reduce el error del modelo \emph{ex ante} en un $9{.}4$~\% en SAIDI (intervalo de $8{.}5$ a $11{.}3$~\%) y en un $10{.}3$~\% en SAIFI (intervalo de $8{.}6$ a $11{.}8$~\%), ambos con valor-p inferior a $0{.}001$. Frente a la media del cuadrante, la mejora pasaría del $6{.}3$ al $15{.}1$~\% en SAIDI y del $-0{.}4$ al $9{.}9$~\% en SAIFI. La fuga de información, por tanto, mejoraría las métricas de forma apreciable pero no las transformaría: aun conociendo cuántos usuarios y elementos se afectaron, la mayor parte de la variación semanal del SAIDI depende de la duración de cada evento, que ninguna variable del panel anticipa.
+
+\subsection{Longitud de red y densidad de usuarios}
+\label{app:ext_densidad}
+
+La longitud de red tiene en el corte transversal un coeficiente positivo y marginal en SAIDI (valor-p de $0{.}092$) y negativo y no significativo en SAIFI ($0{.}130$). Para comprobar si ese signo refleja la densidad de usuarios, se añadió el logaritmo de uno más el número de usuarios por kilómetro de red. Su coeficiente no es significativo en ninguno de los dos indicadores (valores-p de $0{.}724$ y $0{.}419$) y su inclusión no cambia el de la longitud. Lo que sí cambia el signo es retirar el número de elementos, con el que la longitud tiene una correlación de $0{.}91$: sin él, la longitud es positiva y muy significativa en ambos indicadores, y el factor de inflación de su varianza baja de $8{.}2$ a $1{.}9$. El signo negativo en SAIFI refleja, por tanto, la colinealidad entre las dos medidas de escala de la red y no un efecto protector ni un efecto de la densidad de usuarios, como se anticipó en la Sección~\ref{sec:resultados_triangulacion}. La fecha de instalación original de los activos, necesaria para separar el efecto de la antigüedad, sigue sin estar disponible.
+
+\subsection{Controles automáticos de calidad}
+\label{app:ext_controles}
+
+Se implementó una función de validación, \texttt{validar\_variables}, que aplica a cada variable integrada cuatro controles: rango plausible, variación entre cuadrantes en cada semana, continuidad temporal (semanas faltantes y saltos mayores que quince desviaciones absolutas medianas de la diferencia semanal) y constancia en el tiempo de las variables estructurales. Aplicada al panel de modelado, la función marcó tres situaciones que requieren verificación con la fuente. La primera es que la distancia al sismo más cercano dentro de $50$~km supera ese radio en $2\,962$ semanas--cuadrante ($8{.}2$~\%), todas sin sismos dentro del radio: en esas semanas la variable registra la distancia al sismo más cercano a cualquier distancia (hasta $112$~km), de modo que su definición no coincide con su nombre. La segunda es que la precipitación es cero en todos los cuadrantes durante las semanas del $15$ y del $22$ de enero de 2024, un periodo que coincide con la temporada seca bajo El Niño y que debe contrastarse con estaciones en tierra antes de tratarse como dato válido. La tercera son $22$ saltos semanales atípicos del viento máximo. Los controles de rango del resto de las variables, de continuidad de la serie y de constancia de la red no marcaron casos. Integrada al flujo de actualización, la función permitiría detectar antes de modelar errores como los que se encontraron en la variable sísmica durante el proyecto.
+
+\subsection{Síntesis y líneas que siguen abiertas}
+\label{app:ext_sintesis}
+
+La Tabla~\ref{tab:ext_sintesis} resume los resultados. Solo dos extensiones mejoran el pronóstico con significancia o con una ganancia apreciable: los armónicos estacionales en la ocurrencia y, sin significancia, la duración residual con covariables del evento en el arrastre. Las demás confirman las conclusiones de la Etapa~5 desde especificaciones más generales: la dependencia espacial, la historia de fallas y la dependencia entre la frecuencia y la magnitud existen, pero ya están contenidas en el nivel propio de cada cuadrante. Siguen abiertas (Sección~\ref{sec:trabajo-futuro}) las líneas que requieren información que no estuvo disponible: la homologación retroactiva de códigos entre BRAE y el inventario, la causa registrada de cada evento, los pronósticos meteorológicos de corto plazo, la programación de mantenimientos y cuadrillas, las compensaciones por usuario o por circuito y la fecha de instalación de los activos.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Síntesis de las líneas de trabajo futuro desarrolladas}
+\label{tab:ext_sintesis}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.0cm}X@{}}
+\toprule
+Línea & Resultado \\
+\midrule
+Durbin espacial (corte transversal) & No mejora al OLS; sin derrames sistemáticos de las predictoras de los vecinos. \\
+Panel espacial dinámico & Dependencia contemporánea significativa ($\rho$ de $0{.}05$ a $0{.}08$) sin aporte al pronóstico. \\
+Eventos recurrentes & La historia de fallas es significativa dentro de muestra; AUC de $0{.}853$ a $0{.}856$ fuera de muestra. \\
+Cox para la duración residual & Mejor orden del arrastre y menor error, sin significancia; riesgos no proporcionales. \\
+Armónicos estacionales & Mejoran la ocurrencia (AUC de $0{.}853$ a $0{.}866$; valor-p de $0{.}030$); no la magnitud. \\
+Dos partes conjunto & Correlación de $-0{.}59$ entre los efectos de cuadrante de ambas partes; no mejora el pronóstico del SAIDI. \\
+Cota con información posterior & El bloque posterior mejoraría la magnitud en un $9{.}4$ a $10{.}3$~\%. \\
+Densidad de usuarios por km & No significativa; el signo de la longitud se debe a su colinealidad con el número de elementos. \\
+Controles automáticos & Tres situaciones marcadas para verificar con la fuente. \\
+\bottomrule
+\end{tabularx}
+\end{table}

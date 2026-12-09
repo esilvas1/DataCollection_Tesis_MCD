@@ -1,0 +1,38 @@
+\begin{table}[!htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Resultados de la reestimación de la Etapa~5 según la construcción de la respuesta y la serie de NDVI ($N$: observaciones cuadrante--semana de prueba en $T=16$ semanas calendario)}
+\label{tab:sens_construccion_modelos}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Medida} & \makecell[c]{Principal\\(repartida, NDVI\\último valor)} & \makecell[c]{Semana de inicio,\\consolidada\textsuperscript{a}} & \makecell[c]{Semana de inicio,\\sin consolidar\textsuperscript{a}} & \makecell[c]{Producto de\\totales\textsuperscript{a}} & \makecell[c]{Repartida, NDVI\\interpolado} \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{Magnitud condicional de SAIDI (escala $\log(1+y)$, $N=2\,212$)}} \\
+Pronóstico de menor RMSE & RF & \emph{Pooled} OLS & \emph{Pooled} OLS & FE & RF \\
+RMSE de FE frente a la media: mejora (\%) & $6{.}3$ & $-1{.}7$ & $-1{.}0$ & $1{.}8$ & $6{.}2$ \\
+\quad valor-p (Diebold--Mariano) & $0{.}006$ & $<0{.}001$ & $<0{.}001$ & $0{.}063$ & $0{.}006$ \\
+Pronóstico incondicional, dos partes frente a la media: mejora (\%) & $17{.}6$ & $19{.}3$ & $11{.}6$ & $15{.}8$ & $17{.}5$ \\
+\quad valor-p (Diebold--Mariano) & $<0{.}001$ & $<0{.}001$ & $<0{.}001$ & $<0{.}001$ & $<0{.}001$ \\
+$R^2$ del OLS de corte transversal (en muestra) & $0{.}360$ & $0{.}465$ & $0{.}519$ & $0{.}890$ & $0{.}360$ \\
+$R^2$ de validación espacial (OLS completo) & $0{.}309$ & $0{.}417$ & $0{.}471$ & $0{.}396$ & $0{.}309$ \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Magnitud condicional de SAIFI (escala $\log(1+y)$, $N=2\,212$)}} \\
+Pronóstico de menor RMSE & Media & Media & Media & Media & Media \\
+RMSE de FE frente a la media: mejora (\%) & $-0{.}4$ & $-0{.}2$ & $-0{.}2$ & $-0{.}5$ & $-0{.}2$ \\
+\quad valor-p (Diebold--Mariano) & $0{.}130$ & $0{.}634$ & $0{.}009$ & $0{.}296$ & $0{.}634$ \\
+Pronóstico incondicional, dos partes frente a la media: mejora (\%) & $0{.}9$ & $0{.}7$ & $0{.}8$ & $0{.}2$ & $0{.}7$ \\
+\quad valor-p (Diebold--Mariano) & $0{.}223$ & $0{.}254$ & $0{.}063$ & $0{.}768$ & $0{.}254$ \\
+$R^2$ del OLS de corte transversal (en muestra) & $0{.}817$ & $0{.}817$ & $0{.}863$ & $0{.}836$ & $0{.}817$ \\
+$R^2$ de validación espacial (OLS completo) & $0{.}750$ & $0{.}749$ & $0{.}730$ & $0{.}741$ & $0{.}749$ \\
+\addlinespace
+\multicolumn{6}{@{}l}{\textit{Ocurrencia de falla ($N=5\,504$)}} \\
+AUC del Random Forest & $0{.}845$ & $0{.}835$ & $0{.}835$ & $0{.}835$ & $0{.}835$ \\
+AUC de la tasa histórica del cuadrante & $0{.}845$ & $0{.}845$ & $0{.}845$ & $0{.}845$ & $0{.}845$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} \textsuperscript{a}~Construcciones alternativas estimadas con la serie de NDVI interpolada; deben compararse con la última columna. Todas las columnas usan las mismas particiones, familias de modelos, grillas de hiperparámetros y semilla. La mejora es $100\,(1-\mathrm{RMSE}_A/\mathrm{RMSE}_B)$; un valor negativo indica que la media del cuadrante tiene menor error. ``--'': contraste no calculado para esa construcción. Los valores-p corresponden a la escala y la muestra de cada fila.
+\end{table}

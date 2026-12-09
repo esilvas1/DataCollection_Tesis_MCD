@@ -2,16 +2,23 @@
 \toprule
 \textbf{Modelo} & \textbf{AUC} & \textbf{AUC-PR} & \textbf{Brier} & \textbf{Log-loss} \\
 \midrule
-Random Forest & 0.835 & 0.773 & 0.1621 & 0.4886 \\
-Regresión logística & 0.822 & 0.747 & 0.1712 & 0.5122 \\
+Random Forest & 0.845 & 0.785 & 0.1571 & 0.4749 \\
+Regresión logística & 0.825 & 0.748 & 0.1685 & 0.5050 \\
 Tasa histórica del cuadrante & 0.845 & 0.781 & 0.1576 & 0.4763 \\
 Persistencia ($t-1$) & 0.721 & 0.651 & 0.2727 & 2.5118 \\
+\bottomrule
+\end{tabular}
+
+\vspace{6pt}
+
+\begin{tabular}{l r r r r r r}
+\toprule
+& \multicolumn{3}{c}{\textbf{$\Delta$AUC}} & \multicolumn{3}{c}{\textbf{$\Delta$Brier}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Comparación} & Estimación & \makecell[c]{Límite\\inferior} & \makecell[c]{Límite\\superior} & Estimación & \makecell[c]{Límite\\inferior} & \makecell[c]{Límite\\superior} \\
 \midrule
-\multicolumn{5}{l}{\textit{Diferencias con IC del 95~\% por remuestreo de bloques de semanas}} \\
-\textbf{Comparación} & \multicolumn{2}{c}{\textbf{$\Delta$AUC}} & \multicolumn{2}{c}{\textbf{$\Delta$Brier}} \\
-\midrule
-Random Forest vs.\ tasa histórica del cuadrante & \multicolumn{2}{c}{$-0{.}010$ $[-0{.}027;\ -0{.}002]$} & \multicolumn{2}{c}{$0{.}0045$ $[0{.}0001;\ 0{.}0134]$} \\
-Regresión logística vs.\ tasa histórica del cuadrante & \multicolumn{2}{c}{$-0{.}024$ $[-0{.}042;\ -0{.}017]$} & \multicolumn{2}{c}{$0{.}0136$ $[0{.}0095;\ 0{.}0205]$} \\
-Random Forest vs.\ regresión logística & \multicolumn{2}{c}{$0{.}014$ $[0{.}006;\ 0{.}022]$} & \multicolumn{2}{c}{$-0{.}0091$ $[-0{.}0131;\ -0{.}0052]$} \\
+Random Forest vs.\ tasa histórica del cuadrante & $-0{.}000$ & $-0{.}016$ & $0{.}006$ & $-0{.}0006$ & $-0{.}0053$ & $0{.}0083$ \\
+Regresión logística vs.\ tasa histórica del cuadrante & $-0{.}020$ & $-0{.}038$ & $-0{.}012$ & $0{.}0109$ & $0{.}0068$ & $0{.}0183$ \\
+Random Forest vs.\ regresión logística & $0{.}020$ & $0{.}012$ & $0{.}029$ & $-0{.}0115$ & $-0{.}0163$ & $-0{.}0070$ \\
 \bottomrule
 \end{tabular}

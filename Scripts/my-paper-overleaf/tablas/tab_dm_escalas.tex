@@ -1,0 +1,16 @@
+\begin{tabular}{l p{4.2cm} l r r r r r r}
+\toprule
+\textbf{Ind.} & \textbf{Escala y muestra} & \textbf{Comparación} & \textbf{$T$} & \textbf{DM} & \textbf{Valor-p} & \makecell[c]{\textbf{Mejora}\\\textbf{RMSE (\%)}} & \makecell[c]{\textbf{Límite}\\\textbf{inferior}} & \makecell[c]{\textbf{Límite}\\\textbf{superior}} \\
+\midrule
+SAIDI & Condicional, $\log(1+y)$, 16 semanas & RF ajustado vs.\ media del cuadrante & 16 & $-2{.}75$ & $0{.}015$ & $9{.}6$ & $5{.}1$ & $14{.}9$ \\
+ &  & FE cuadrante vs.\ media del cuadrante & 16 & $-3{.}21$ & $0{.}006$ & $6{.}3$ & $4{.}8$ & $9{.}9$ \\
+ & Condicional, escala original (Duan), 16 semanas & RF ajustado vs.\ media del cuadrante & 16 & $-3{.}36$ & $0{.}004$ & $12{.}1$ & $7{.}4$ & $17{.}9$ \\
+ &  & FE cuadrante vs.\ media del cuadrante & 16 & $-4{.}14$ & $<0{.}001$ & $8{.}9$ & $7{.}2$ & $13{.}2$ \\
+ & Condicional, $\log(1+y)$, sin la semana parcial & RF ajustado vs.\ media del cuadrante & 15 & $-3{.}38$ & $0{.}005$ & $11{.}1$ & $5{.}0$ & $15{.}3$ \\
+ &  & FE cuadrante vs.\ media del cuadrante & 15 & $-4{.}37$ & $<0{.}001$ & $7{.}6$ & $4{.}8$ & $10{.}1$ \\
+\addlinespace
+SAIFI & Condicional, $\log(1+y)$, 16 semanas & FE cuadrante vs.\ media del cuadrante & 16 & $1{.}60$ & $0{.}130$ & $-0{.}4$ & $-0{.}8$ & $0{.}0$ \\
+ & Condicional, escala original (Duan), 16 semanas & FE cuadrante vs.\ media del cuadrante & 16 & $0{.}66$ & $0{.}520$ & $-0{.}2$ & $-0{.}7$ & $0{.}2$ \\
+ & Condicional, $\log(1+y)$, sin la semana parcial & FE cuadrante vs.\ media del cuadrante & 15 & $1{.}96$ & $0{.}070$ & $-0{.}4$ & $-0{.}9$ & $-0{.}1$ \\
+\bottomrule
+\end{tabular}

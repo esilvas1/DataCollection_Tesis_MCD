@@ -9,11 +9,12 @@ El objetivo predictivo de este trabajo son los indicadores $SAIFI$ y $SAIDI$ a e
 
 \begin{equation}
     \begin{aligned}
-    \mathrm{SAIFI}_{q,s} &= \frac{\texttt{usuarios\_afectados}_{q,s}}{UT_{m(s)}}, \\[4pt]
-    \mathrm{SAIDI}_{q,s} &= \frac{\texttt{duracion\_total}_{q,s} \times \texttt{usuarios\_afectados}_{q,s}}{UT_{m(s)}}.
+    \mathrm{SAIFI}_{q,s} &= \frac{\sum_{i \in \mathcal{I}_{q,s}} NU_i}{UT_{m(s)}}, \\[4pt]
+    \mathrm{SAIDI}_{q,s} &= \frac{\sum_{i \in \mathcal{A}_{q,s}} h_{i,s}\,NU_i}{UT_{m(s)}},
     \end{aligned}
     \label{eq:indicadores_operativos}
 \end{equation}
+donde $\mathcal{I}_{q,s}$ son los eventos del cuadrante $q$ que inician en la semana $s$, $\mathcal{A}_{q,s}$ los eventos del cuadrante $q$ que estuvieron activos durante la semana $s$, $h_{i,s}$ las horas de interrupción del evento $i$ comprendidas dentro de la semana $s$ y $NU_i$ el número de usuarios que afectó el evento. La duración total de cada evento se reparte así entre las semanas que abarca, $\sum_s h_{i,s}=D_i$.
 
 \texttt{n\_eventos} y \texttt{duracion\_total} permanecen como insumos de construcción y de historial \emph{ex ante}; no constituyen las variables a predecir. \texttt{usuarios\_afectados} entra en el numerador de $Y$, pero no como predictora contemporánea.
 

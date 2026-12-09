@@ -267,7 +267,7 @@ El vector se enriquece eventualmente con rezagos temporales de $Y$ (o $Y'$) y co
         \item $n$: Número de observaciones.
     \end{itemize}
     La expresión~\eqref{eq:spearman} es exacta solo en ausencia de empates. Con empates, frecuentes en este trabajo por la masa de ceros de las variables operativas, $\rho_S$ se calcula como el coeficiente de correlación de Pearson entre los rangos promedio de $X$ y de $Y$, que es el cálculo que realiza la función \texttt{cor(\ldots, method = "spearman")} empleada en los informes.
-    En $D_{\mathrm{mod}}$, el par climático de mayor magnitud frente a \texttt{n\_eventos} es (\texttt{viento\_max\_semana}, \texttt{n\_eventos}) con $\rho_S\approx 0{.}14$, mientras el par de mayor interés conceptual, (\texttt{precip\_total\_semana}, \texttt{n\_eventos}), alcanza $\rho_S\approx 0{.}07$. Entre variables cualitativas se emplea el estadístico $V$ de Cramér~\cite{ref54}. Para el agrupamiento jerárquico de covariables se usa la distancia $d=1-|\rho_S|$.
+    En $D_{\mathrm{mod}}$, el par climático de mayor magnitud frente a \texttt{n\_eventos} es (\texttt{viento\_max\_semana}, \texttt{n\_eventos}) con $\hat{\rho}_S\approx 0{.}14$, mientras el par de mayor interés conceptual, (\texttt{precip\_total\_semana}, \texttt{n\_eventos}), alcanza $\hat{\rho}_S\approx 0{.}07$. Entre variables cualitativas se emplea el estadístico $V$ de Cramér~\cite{ref54}. Para el agrupamiento jerárquico de covariables se usa la distancia $d=1-|\rho_S|$.
 
     \item \textit{Datos de entrenamiento y prueba:}
     La partición es temporal (no aleatoria):
@@ -474,6 +474,110 @@ Sea $y_{q,s}=\log\left(1+Y_{q,s}\right)$, con $Y\in\{\mathrm{SAIDI},\mathrm{SAIF
     \end{itemize}
     Un $\mathrm{MASE}<1$ indica que el modelo mejora, en prueba, el error que la persistencia comete dentro del entrenamiento. Se reporta además el \emph{MAE relativo a la persistencia}, cociente entre el MAE del modelo y el de la persistencia sobre las mismas observaciones de prueba, que responde directamente a si el modelo supera a esa referencia. La diferencia de exactitud entre dos modelos se contrasta con la prueba de~\cite{diebold1995}, adaptada a la estructura de panel como se describe en la Sección~\ref{sec:evaluacion_desempeno}.
 \end{enumerate}
+
+\subsection{Modelos para respuestas con exceso de ceros}
+\label{sec:modelos_ceros}
+
+Las variables que se pronostican en el panel cuadrante--semana no tienen el mismo soporte, y el modelo adecuado para cada una depende de él. El número de eventos que inician en la semana, \texttt{n\_eventos}$_{q,s}$, es un \textit{conteo} (entero no negativo), y su versión dicotómica, \texttt{hubo\_falla}$_{q,s}=\mathbf{1}\{\texttt{n\_eventos}_{q,s}>0\}$, es una variable \textit{binaria}. El SAIFI operativo del cuadrante es el cociente entre un conteo, el número de usuarios afectados por los eventos que inician en la semana, y el total de usuarios del sistema en el mes, común a todos los cuadrantes; es, por tanto, una \textit{tasa de conteos}. El SAIDI operativo, en cambio, suma las horas de interrupción ponderadas por los usuarios de cada evento: es la suma de un número aleatorio de eventos, cada uno con una duración continua, de modo que toma el valor cero cuando no hay horas de interrupción y valores continuos positivos en caso contrario. A una variable con una masa de probabilidad en cero y una parte continua positiva se le denomina \textit{semicontinua}~\cite{olsen2001}. La duración es la que aporta la parte continua; el número de eventos sigue siendo un conteo, y ambos componentes no se confunden en el indicador, sino que se combinan en él. Los modelos de esta sección se emplean para contrastar estas naturalezas distintas.
+
+\begin{enumerate}
+    \item \textit{Regresión de Poisson.} Es el modelo de referencia para conteos~\cite{ref64}:
+    \begin{equation}
+        \begin{aligned}
+        P\left(N_{q,s}=n\right) &= \frac{e^{-\mu_{q,s}}\,\mu_{q,s}^{\,n}}{n!}, \qquad n = 0, 1, 2, \ldots, \\
+        \log \mu_{q,s} &= \log E_{q,s} + \mathbf{x}_{q,s}^{\top}\boldsymbol{\beta},
+        \end{aligned}
+        \label{eq:poisson_conteo}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $N_{q,s}$: Conteo del cuadrante $q$ en la semana $s$ (eventos o usuarios afectados).
+        \item $\mu_{q,s}$: Media condicional del conteo.
+        \item $E_{q,s}$: Exposición (\textit{offset}); para el SAIFI, el total de usuarios del sistema en el mes de la semana $s$.
+        \item $\mathbf{x}_{q,s}$, $\boldsymbol{\beta}$: Vector de predictoras y vector de coeficientes.
+    \end{itemize}
+    El modelo impone $\mathrm{Var}(N_{q,s})=\mu_{q,s}$ (equidispersión) y, en consecuencia, una proporción de ceros $e^{-\mu_{q,s}}$ que suele ser menor que la observada cuando los datos están sobredispersos.
+
+    \item \textit{Binomial negativa.} Añade un parámetro de dispersión~$\theta$ que permite que la varianza supere a la media~\cite{ref64}:
+    \begin{equation}
+        \begin{aligned}
+        \mathrm{Var}\left(N_{q,s}\right) &= \mu_{q,s} + \frac{\mu_{q,s}^{2}}{\theta}, \\
+        P\left(N_{q,s}=0\right) &= \left(\frac{\theta}{\theta+\mu_{q,s}}\right)^{\theta},
+        \end{aligned}
+        \label{eq:binomial_negativa}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $\theta$: Parámetro de dispersión; cuando $\theta\to\infty$ el modelo converge al de Poisson.
+        \item $\mu_{q,s}$: Media condicional, con el mismo enlace logarítmico de la Ecuación~\eqref{eq:poisson_conteo}.
+    \end{itemize}
+    Con $\theta$ pequeño, la binomial negativa genera muchos más ceros que la Poisson con la misma media, sin necesidad de suponer un proceso adicional que los produzca. La probabilidad de falla se obtiene directamente como $1-P(N_{q,s}=0)$, de modo que un modelo de conteo responde también a la pregunta de ocurrencia.
+
+    \item \textit{Modelos inflados en ceros.} Suponen que una parte de los ceros proviene de un proceso distinto, en el que el evento no puede ocurrir (ceros estructurales)~\cite{lambert1992}:
+    \begin{equation}
+        \begin{aligned}
+        P\left(N_{q,s}=0\right) &= \pi + \left(1-\pi\right) f\left(0;\mu_{q,s}\right), \\
+        P\left(N_{q,s}=n\right) &= \left(1-\pi\right) f\left(n;\mu_{q,s}\right), \qquad n \geq 1,
+        \end{aligned}
+        \label{eq:inflado_ceros}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $\pi$: Probabilidad de pertenecer al régimen de ceros estructurales.
+        \item $f(\cdot;\mu_{q,s})$: Función de probabilidad de Poisson o binomial negativa.
+    \end{itemize}
+    La inflación en ceros solo se justifica si, después de modelar la sobredispersión, persiste un exceso de ceros; si la binomial negativa reproduce la proporción observada, $\hat{\pi}$ tiende a cero y el modelo inflado no aporta.
+
+    \item \textit{Modelos de dos partes} (\textit{hurdle}). Separan la decisión de si la variable es positiva de su magnitud cuando lo es~\cite{cragg1971,mullahy1986}:
+    \begin{equation}
+        \begin{aligned}
+        P\left(Y_{q,s}>0\right) &= p_{q,s}, \\
+        E\left[Y_{q,s}\right] &= p_{q,s}\, E\left[Y_{q,s} \mid Y_{q,s}>0\right],
+        \end{aligned}
+        \label{eq:dos_partes}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $p_{q,s}$: Probabilidad de que la respuesta sea positiva, estimada con un clasificador.
+        \item $E[Y_{q,s} \mid Y_{q,s}>0]$: Magnitud condicional, estimada solo con las observaciones positivas.
+    \end{itemize}
+    A diferencia del modelo inflado en ceros, todos los ceros provienen de la primera parte. El esquema es adecuado tanto para conteos como para variables semicontinuas, y su ventaja es que cada parte responde a una pregunta distinta: si ocurre una falla y cuánto afecta. Cuando la magnitud se modela en la escala $\log(1+y)$, su retransformación a la escala original requiere el factor de \emph{smearing} de~\cite{duan1983}.
+
+    \item \textit{Modelo Tweedie.} Para potencias $1<p<2$, la distribución Tweedie es una Poisson compuesta con sumandos gamma~\cite{jorgensen1987,dunn2005}:
+    \begin{equation}
+        \begin{aligned}
+        Y_{q,s} &= \sum_{k=1}^{K_{q,s}} Z_{k}, \qquad K_{q,s} \sim \mathrm{Poisson}\left(\lambda_{q,s}\right), \qquad Z_{k} \sim \mathrm{Gamma}\left(\alpha, \gamma\right), \\
+        \mathrm{Var}\left(Y_{q,s}\right) &= \phi\, \mu_{q,s}^{\,p}, \qquad P\left(Y_{q,s}=0\right) = e^{-\lambda_{q,s}},
+        \end{aligned}
+        \label{eq:tweedie}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $K_{q,s}$: Número de eventos que aportan a la respuesta, con media $\lambda_{q,s}$.
+        \item $Z_{k}$: Aporte continuo de cada evento, con forma $\alpha$ y escala $\gamma$.
+        \item $\mu_{q,s}$: Media de la respuesta, con enlace logarítmico; $\phi$, parámetro de dispersión; $p$, parámetro de potencia.
+    \end{itemize}
+    Esta representación coincide con la construcción del SAIDI: un número de eventos que es un conteo y una afectación por evento que es continua. Por eso el modelo Tweedie estima el SAIDI en un solo paso sin mezclar ambos componentes ni separar artificialmente sus ceros.
+
+    \item \textit{Supervivencia y censura por la derecha.} La duración $D_i$ de una interrupción solo se conoce cuando el servicio se restablece. Si en el momento de observar los datos, $c$, el evento sigue abierto, solo se sabe que $D_i>c-t_i$, donde $t_i$ es su inicio; la observación está censurada por la derecha. El estimador de Kaplan--Meier aprovecha esa información parcial~\cite{kaplan1958}:
+    \begin{equation}
+        \begin{aligned}
+        \hat{S}(t) &= \prod_{j:\, t_{(j)} \leq t} \left(1 - \frac{d_j}{n_j}\right), \\
+        m(a) &= E\left[\min\left(D - a, H\right) \mid D > a\right] = \frac{1}{\hat{S}(a)} \int_{a}^{a+H} \hat{S}(u)\, du,
+        \end{aligned}
+        \label{eq:kaplan_meier}
+    \end{equation}
+    donde:
+    \begin{itemize}
+        \item $\hat{S}(t)$: Probabilidad estimada de que una interrupción dure más de $t$ horas.
+        \item $t_{(j)}$: Duraciones observadas distintas, ordenadas; $d_j$, número de eventos que terminan en $t_{(j)}$; $n_j$, número de eventos que siguen abiertos justo antes de $t_{(j)}$, incluidos los censurados posteriormente.
+        \item $m(a)$: Duración residual esperada, restringida a un horizonte de $H$ horas, de una interrupción que lleva $a$ horas abierta.
+    \end{itemize}
+    Un modelo binario de ocurrencia semanal estimado sobre los cuadrantes en riesgo cada semana, como el clasificador de este trabajo, es formalmente un modelo de riesgo en tiempo discreto para eventos recurrentes~\cite{allison1982}: cada semana sin falla aporta como observación en riesgo, y los cuadrantes que no han fallado al final del periodo no se tratan como libres de falla, sino como observaciones que siguen en riesgo.
+\end{enumerate}
+
+\paragraph{Evento que define la ocurrencia de cada indicador.} La parte de ocurrencia de un modelo de dos partes debe corresponder al evento que hace positiva la respuesta. En el SAIFI operativo, la frecuencia y los usuarios se registran en la semana de inicio de cada evento, de modo que el SAIFI es positivo si y solo si inicia al menos un evento: la ocurrencia es \texttt{hubo\_falla}. En el SAIDI operativo, con la duración repartida entre semanas, la semana~$s$ recibe horas tanto de los eventos que inician en ella como de los que iniciaron antes y siguen abiertos. El SAIDI puede ser positivo sin que inicie ningún evento, y su ocurrencia no coincide con \texttt{hubo\_falla}. Por ello, el SAIDI se descompone en dos componentes con naturalezas distintas: el de los eventos \textit{nuevos}, cuya ocurrencia es el inicio de una falla, y el de \textit{arrastre}, que proviene de interrupciones ya abiertas al cierre de la semana anterior y cuya magnitud depende de su duración residual (Ecuación~\eqref{eq:kaplan_meier}). La Sección~\ref{sec:arrastre_metodo} formaliza esta descomposición.
+
 
 
 

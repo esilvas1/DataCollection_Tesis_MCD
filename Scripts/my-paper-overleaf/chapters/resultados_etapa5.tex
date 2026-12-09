@@ -1,17 +1,19 @@
 \section{Etapa 5 – Resultados del modelado predictivo y evaluativo}
 \label{sec:resultados-etapa5}
 
-Los resultados de esta sección corresponden a la re-estimación final de la Etapa~5 (\texttt{Etapa5\_09\_reestimacion\_v3.Rmd}), que sustituye a la re-estimación de cierre de la versión anterior del documento. Respecto de los informes preliminares, la especificación incorpora cinco decisiones: (i)~todas las predictoras observadas en la semana~$s$ entran rezagadas una semana; (ii)~se excluyen las dos variables de activos construidas con fechas posteriores al periodo pronosticado; (iii)~los rezagos propio y espacial de la respuesta entran en la escala $\log(1+y)$ de la ecuación~\eqref{eq:especificacion_panel}; (iv)~todos los modelos se evalúan sobre una muestra común frente a dos pronósticos de referencia; y (v)~la inferencia sobre las diferencias de error toma la semana como unidad e incluye intervalos por remuestreo de bloques (Sección~\ref{sec:evaluacion_desempeno}). Las variables sísmicas son las reconstruidas tras corregir los dos errores de integración descritos en la Sección~\ref{sec:sismicidad_sgc}.
+Los resultados de esta sección corresponden a la reestimación final de la Etapa~5 (\texttt{Etapa5\_09\_reestimacion\_v3.Rmd}) sobre el panel con la duración repartida entre semanas y el NDVI de último valor conocido (\texttt{data\_final\_modelo\_cuadrantes\_repartido\_ndvi\_locf.rds}, Secciones~\ref{sec:construccion_respuesta} y~\ref{sec:disponibilidad_ndvi}), de modo que toda predictora usada para pronosticar la semana~$s$ estaba disponible al cierre de la semana~$s-1$. Respecto de los informes preliminares, la especificación incorpora seis decisiones: (i)~todas las predictoras observadas en la semana~$s$ entran rezagadas una semana; (ii)~se excluyen las dos variables de activos construidas con fechas posteriores al periodo pronosticado; (iii)~los rezagos propio y espacial de la respuesta entran en la escala $\log(1+y)$ de la Ecuación~\eqref{eq:especificacion_panel} y se recalculan a partir de la nueva respuesta, al igual que las medias históricas, las referencias y los factores de retransformación; (iv)~todos los modelos se evalúan sobre una muestra común frente a dos pronósticos de referencia; (v)~la inferencia sobre las diferencias de error toma la semana como unidad e incluye intervalos por remuestreo de bloques (Sección~\ref{sec:evaluacion_desempeno}); y (vi)~el NDVI semanal es el de la composición más reciente publicada al cierre de cada semana, y no la interpolación entre composiciones, que incorporaba una composición posterior. Con la serie interpolada, usada en la versión anterior del documento, las conclusiones son las mismas; el Apéndice~\ref{app:robustez_indicador} presenta ambas. Las variables sísmicas son las reconstruidas tras corregir los dos errores de integración descritos en la Sección~\ref{sec:sismicidad_sgc}. Todos los parámetros aprendidos (coeficientes, hiperparámetros, medias de los cuadrantes, factores de Duan y potencia del modelo Tweedie) se estiman solo con el entrenamiento, que comprende 2024 y las semanas de 2025 hasta el 8 de septiembre. El Apéndice~\ref{app:robustez_indicador} resume cómo cambian estos resultados con las construcciones alternativas de la respuesta.
 
 \subsection{Dependencia espacial}
 \label{sec:resultados_moran}
 
-El diagnóstico de dependencia espacial confirmó autocorrelación positiva y significativa en el promedio por cuadrante tanto de SAIDI (índice de Moran $I=0{.}154$; $p<0{.}001$) como de SAIFI ($I=0{.}179$; $p<0{.}001$), y en el corte transversal ponderado ($I=0{.}146$ y $I=0{.}240$, respectivamente; $p<0{.}001$). La magnitud es moderada: la vecindad territorial explica una parte identificable pero no dominante de la variación, lo que justifica incorporar rezagos espaciales y estimar SAR y SEM, sin anticipar que estos dominen a los modelos no espaciales.
+El diagnóstico de dependencia espacial confirmó autocorrelación positiva en el corte transversal ponderado de ambos indicadores, más débil en SAIDI (índice de Moran $I=0{.}094$; valor-p $<0{.}001$) que en SAIFI ($I=0{.}234$; valor-p $<0{.}001$). La magnitud es moderada: la vecindad territorial explica una parte identificable pero no dominante de la variación, lo que justifica incorporar rezagos espaciales y estimar SAR y SEM, sin anticipar que estos dominen a los modelos no espaciales.
 
 \subsection{Muestra de evaluación}
 \label{sec:resultados_muestra}
 
-La Tabla~\ref{tab:flujo_muestra} presenta el flujo de inclusión de la muestra de magnitud. De las $13\,351$ semanas con falla de $D_{\mathrm{mod}}$, $11\,136$ pertenecen al entrenamiento y $2\,215$ al periodo de prueba, comprendido entre el 15 de septiembre y el 29 de diciembre de 2025. El entrenamiento pierde $184$ filas por rezagos no definidos en las primeras semanas de cada serie, y la prueba no pierde ninguna. La muestra común de evaluación excluye solo tres observaciones de un cuadrante que no registró fallas en el entrenamiento y para el que, por tanto, ni el efecto fijo ni la media del cuadrante están definidos; todas las métricas de magnitud que siguen se calculan sobre esas mismas $2\,212$ llaves cuadrante--semana. El clasificador de ocurrencia, que solo exige completitud en las variables que utiliza, se evalúa sobre las $5\,504$ semanas del periodo de prueba, con y sin falla.
+La Tabla~\ref{tab:flujo_muestra} presenta el flujo de inclusión de la muestra de magnitud. De las $13\,351$ observaciones cuadrante--semana con falla de $D_{\mathrm{mod}}$, $11\,136$ pertenecen al entrenamiento y $2\,215$ al periodo de prueba, comprendido entre el 15 de septiembre y el 31 de diciembre de 2025. El entrenamiento pierde $184$ filas por rezagos no definidos en las primeras semanas de cada serie, y la prueba no pierde ninguna. La muestra común de evaluación excluye solo tres observaciones de un cuadrante que no registró fallas en el entrenamiento y para el que, por tanto, ni el efecto fijo ni la media del cuadrante están definidos; todas las métricas de magnitud que siguen se calculan sobre esas mismas $2\,212$ observaciones cuadrante--semana, que corresponden a $16$ semanas calendario. El clasificador de ocurrencia y el pronóstico incondicional se evalúan sobre las $5\,504$ observaciones cuadrante--semana del periodo de prueba ($344$ cuadrantes en $16$ semanas calendario), con y sin falla. Las tablas reportan el número de observaciones cuadrante--semana ($N$) sobre el que se calcula cada métrica y el número de semanas calendario ($T$) sobre el que se contrastan las diferencias entre pronósticos; este último es el tamaño efectivo de la prueba, porque las observaciones de una misma semana comparten las condiciones de la empresa y del clima.
+
+La etiqueta de ocurrencia, \texttt{hubo\_falla}$_{q,s}=\mathbf{1}\{\texttt{n\_eventos}_{q,s}>0\}$, no depende de la regla de reparto, porque la frecuencia se registra en la semana de inicio. Frente a la construcción anterior, que asignaba el evento completo a la semana de inicio sin consolidar los registros repetidos, la etiqueta solo cambia en una de las $36\,120$ observaciones, y frente al panel inicial, en dos. El componente de ocurrencia se reestimó, no obstante, sobre el nuevo panel, porque el rezago propio de la falla y las predictoras se reconstruyen con él.
 
 \begin{table}[!htbp]
 \centering
@@ -31,7 +33,7 @@ Las Tablas~\ref{tab:desempeno_saidi} y~\ref{tab:desempeno_saifi} presentan el de
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Desempeño en el conjunto de prueba para SAIDI (escala $\log(1+y)$; muestra común, $N=2\,212$)}
+\caption{Desempeño en el conjunto de prueba para SAIDI (escala $\log(1+y)$; muestra común de $N=2\,212$ observaciones cuadrante--semana en $T=16$ semanas calendario)}
 \label{tab:desempeno_saidi}
 \begin{adjustbox}{max width=\linewidth}
 \input{tablas/tab_desempeno_saidi.tex}
@@ -41,36 +43,53 @@ Las Tablas~\ref{tab:desempeno_saidi} y~\ref{tab:desempeno_saifi} presentan el de
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Desempeño en el conjunto de prueba para SAIFI (escala $\log(1+y)$; muestra común, $N=2\,212$)}
+\caption{Desempeño en el conjunto de prueba para SAIFI (escala $\log(1+y)$; muestra común de $N=2\,212$ observaciones cuadrante--semana en $T=16$ semanas calendario)}
 \label{tab:desempeno_saifi}
 \begin{adjustbox}{max width=\linewidth}
 \input{tablas/tab_desempeno_saifi.tex}
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} $r^2$, cuadrado de la correlación de Pearson; $R^2$ predictivo y MASE según las ecuaciones~\eqref{eq:metricas} y~\eqref{eq:mase}; MAE relativo, cociente con el MAE de la persistencia en las mismas observaciones de prueba.
+\noindent\footnotesize\textit{Nota:} $r^2$, cuadrado de la correlación de Pearson; $R^2$ predictivo y MASE según las Ecuaciones~\eqref{eq:metricas} y~\eqref{eq:mase}; MAE relativo, cociente con el MAE de la persistencia en las mismas observaciones de prueba.
 \end{table}
 
-La Tabla~\ref{tab:diebold_mariano} contrasta las diferencias con la prueba de Diebold--Mariano semanal de la ecuación~\eqref{eq:dm_semanal} y reporta la mejora porcentual del RMSE con su intervalo por remuestreo de bloques. Tres resultados se desprenden de ella. Primero, los modelos lineales superan con claridad a la persistencia: FE de cuadrante reduce el RMSE en un $20{.}9$~\% en SAIDI y en un $26{.}3$~\% en SAIFI, con intervalos alejados de cero y $p\leq0{.}005$. Segundo, no se demostró una mejora sobre la media histórica del cuadrante. En SAIDI, FE de cuadrante reduce el RMSE en un $1{.}8$~\%, pero el intervalo incluye el cero ($-0{.}2$ a $3{.}1$~\%) y la prueba no es significativa al $5$~\% ($p=0{.}063$); en SAIFI, la media del cuadrante es incluso ligeramente mejor ($0{.}5$~\%; $p=0{.}30$). Con dieciséis semanas de prueba, esta ausencia de significancia no equivale a que ambos pronósticos sean iguales: indica que, con estos datos y este diseño, la ganancia de FE sobre la media, si existe, es pequeña. Tercero, Random Forest es inferior a FE de cuadrante en ambos indicadores ($9{.}6$~\% y $6{.}1$~\% más RMSE; $p=0{.}003$), y su MAE supera incluso al de la persistencia.
+La Tabla~\ref{tab:diebold_mariano} contrasta las diferencias con la prueba de Diebold--Mariano semanal de la Ecuación~\eqref{eq:dm_semanal} y reporta la mejora porcentual del RMSE con su intervalo por remuestreo de bloques. Los resultados difieren entre indicadores.
+
+En SAIDI, los tres modelos superan a las dos referencias. Random Forest obtiene el menor RMSE ($0{.}00868$), seguido de \emph{Pooled} OLS ($0{.}00895$) y FE de cuadrante ($0{.}00900$); la diferencia entre Random Forest y FE, del $3{.}6$~\%, no es significativa (valor-p de $0{.}200$; intervalo de $-1{.}4$ a $7{.}2$~\%). Frente a la media del cuadrante, FE reduce el RMSE en un $6{.}3$~\% (valor-p de $0{.}006$; intervalo de $4{.}8$ a $9{.}9$~\%) y Random Forest en un $9{.}6$~\% (valor-p de $0{.}015$; intervalo de $5{.}1$ a $14{.}9$~\%). Con la regla de comparación de la Sección~\ref{sec:comparacion_modelos}, FE de cuadrante se mantiene como modelo de referencia para la magnitud de SAIDI: su error no se distingue estadísticamente del de Random Forest, es el más simple e interpretable de los dos, su ventaja sobre la media es significativa en ambas pruebas y, como muestra la Sección~\ref{sec:generalizacion}, sobreestima la magnitud media mucho menos que el Random Forest. El $R^2$ predictivo es negativo para todos los pronósticos, incluida la media del cuadrante ($-0{.}32$), porque compara con la media global del entrenamiento y el nivel del SAIDI semanal del periodo de prueba difiere del de entrenamiento; la comparación pertinente es la relativa entre pronósticos sobre las mismas observaciones.
+
+En SAIFI, en cambio, ningún modelo mejora a la media del cuadrante, que obtiene el menor RMSE ($0{.}00259$). FE de cuadrante es prácticamente igual ($0{.}00260$; diferencia de $-0{.}4$~\%, valor-p de $0{.}130$, intervalo de $-0{.}8$ a $0{.}0$~\%), y ambos superan con claridad a la persistencia ($25{.}2$~\%; valor-p de $0{.}002$). Que la diferencia con la media no sea significativa no demuestra que los pronósticos sean equivalentes: indica que, con dieciséis semanas, los datos no permiten distinguirlos. Random Forest es un $7{.}8$~\% peor que FE (valor-p $<0{.}001$), y su MAE supera al de la persistencia en SAIFI.
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Diebold--Mariano semanal y mejora del RMSE con intervalo por remuestreo de bloques de semanas ($T=16$)}
+\caption{Diebold--Mariano semanal y mejora del RMSE con intervalo de confianza del $95$~\% por remuestreo de bloques de semanas (magnitud condicional, escala $\log(1+y)$, $T=16$)}
 \label{tab:diebold_mariano}
 \begin{adjustbox}{max width=\linewidth}
 \input{tablas/tab_dm.tex}
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} un estadístico negativo indica que el primer modelo tiene menor error cuadrático; la mejora es $100\,(1-\mathrm{RMSE}_A/\mathrm{RMSE}_B)$. Intervalos por remuestreo de bloques móviles de tres semanas ($2\,000$ réplicas).
+\noindent\footnotesize\textit{Nota:} un estadístico negativo indica que el primer modelo tiene menor error cuadrático; la mejora es $100\,(1-\mathrm{RMSE}_A/\mathrm{RMSE}_B)$. Límites inferior y superior del intervalo de confianza del $95$~\% de la mejora, por remuestreo de bloques móviles de tres semanas ($2\,000$ réplicas).
 \end{table}
 
-En la escala original del indicador, con la corrección de \emph{smearing} de Duan, FE de cuadrante obtiene un RMSE de $0{.}171$ en SAIDI frente a $0{.}203$ de la media del cuadrante y un MAE de $0{.}050$ frente a $0{.}054$. En SAIFI, la media del cuadrante conserva una ligera ventaja ($0{.}00242$ frente a $0{.}00243$). El factor de corrección es pequeño ($1{.}009$ en SAIDI y prácticamente $1$ en SAIFI), porque la varianza residual en escala logarítmica es reducida.
+La Tabla~\ref{tab:dm_escalas} repite las comparaciones frente a la media del cuadrante en la escala original del indicador y sin la última semana, que solo tiene tres días. Cada valor-p corresponde a su propia escala y muestra. En SAIDI, la ventaja de los modelos se mantiene e incluso se amplía en la escala original, con la corrección de \emph{smearing} de Duan (factor de $1{.}0001$): FE de cuadrante reduce el RMSE de la media en un $8{.}9$~\% (valor-p $<0{.}001$) y Random Forest en un $12{.}1$~\% (valor-p de $0{.}004$). Sin la semana parcial, ambas ventajas se mantienen en escala logarítmica ($7{.}6$~\% y $11{.}1$~\%; valores-p $<0{.}001$ y $0{.}005$). En SAIFI, la diferencia entre FE y la media sigue sin ser significativa en ninguna de las dos variantes.
 
-La lectura conjunta es consistente: casi toda la capacidad predictiva semanal proviene del \textit{nivel propio de cada cuadrante}. El $R^2$ predictivo de FE de cuadrante, de $0{.}17$ en SAIDI y $0{.}23$ en SAIFI, es del mismo orden que el de la media del cuadrante ($0{.}14$ y $0{.}24$). Una vez conocido el nivel típico de afectación del cuadrante, las variables que cambian de semana a semana ---clima rezagado, NDVI y sismicidad--- aportan poca información adicional. En SAIDI, los únicos términos dinámicos con efecto son el rezago propio ($\hat\gamma=0{.}162$; $p<0{.}001$ con errores agrupados por cuadrante y con errores de Driscoll--Kraay) y, con menor solidez, el rezago de los vecinos ($\hat\phi=0{.}092$; $p=0{.}041$ agrupado y $p=0{.}053$ Driscoll--Kraay). En SAIFI ningún término dinámico es significativo, y ninguna variable climática, de vegetación o sísmica rezagada lo es en ninguno de los dos indicadores. Todos los contrastes usan errores robustos a heterocedasticidad y a correlación dentro del cuadrante. Los factores de inflación de varianza son altos para el par \texttt{prop\_estrato\_1}--\texttt{prop\_estrato\_2} ($25$ y $24$) y moderados para \texttt{n\_elementos} y \texttt{longitud\_red\_km} ($16$ y $15$); ninguna variable dinámica tiene un VIF superior a $5$, de modo que la colinealidad no explica la ausencia de significancia de las variables semanales.
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Comparación de la magnitud condicional con la media del cuadrante en distintas escalas y muestras}
+\label{tab:dm_escalas}
+\begin{adjustbox}{max width=\linewidth}
+\input{tablas/tab_dm_escalas.tex}
+\end{adjustbox}
 
-El bajo desempeño de Random Forest es coherente con lo anterior. La búsqueda de hiperparámetros (Tabla~\ref{tab:tuning_rf} y Figura~\ref{fig:tuning_rf}) seleccionó en ambos indicadores el valor mínimo de \texttt{mtry} ($2$), la configuración más regularizada de la grilla, que es el patrón esperado cuando la señal es débil y el modelo tiende a ajustar ruido.
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} $T$, número de semanas del contraste. En la escala original, los pronósticos de los modelos en logaritmos se retransforman con el factor de \emph{smearing} de Duan estimado en el entrenamiento. Límites del intervalo de confianza del $95$~\% como en la Tabla~\ref{tab:diebold_mariano}.
+\end{table}
+
+La lectura conjunta es la siguiente. En SAIFI, casi toda la capacidad predictiva semanal proviene del \textit{nivel propio de cada cuadrante}, que la media histórica ya captura. En SAIDI, en cambio, los modelos aportan información adicional, y esa información proviene sobre todo del rezago propio de la respuesta: es el único término semanal significativo en el modelo FE (coeficiente de $0{.}47$ en la escala $\log(1+y)$; valor-p de $0{.}046$ con errores agrupados por cuadrante y $<0{.}001$ con errores de Driscoll--Kraay) y la variable más importante del Random Forest. Su interpretación es operativa: con la duración repartida, las horas de los eventos que siguen abiertos al cierre de una semana se registran en la siguiente, de modo que una semana de afectación alta anticipa, en parte, la afectación de la próxima. Ninguna variable climática o sísmica rezagada es significativa en los modelos FE de los dos indicadores. En SAIFI, el NDVI rezagado de los vecinos es significativo al $5$~\% con signo negativo (valor-p de $0{.}026$) y el NDVI propio lo es al $10$~\% con signo positivo (valor-p de $0{.}063$); como ambas series están muy correlacionadas y sus signos se compensan, y como entre las $32$ pruebas individuales de los dos modelos FE se esperaría al menos un resultado significativo al $5$~\% por azar, este resultado no se interpreta como un efecto de la vegetación. La temperatura media rezagada sí lo es en \emph{Pooled} OLS (valores-p $<0{.}001$ en SAIDI y de $0{.}007$ en SAIFI), pero deja de serlo al controlar el nivel del cuadrante, lo que indica que captura diferencias entre zonas cálidas y frías más que un efecto semanal. Todos los contrastes usan errores robustos a heterocedasticidad y a correlación dentro del cuadrante. Los factores de inflación de varianza son altos para el par \texttt{prop\_estrato\_1}--\texttt{prop\_estrato\_2} ($25$ y $24$) y moderados para \texttt{n\_elementos} y \texttt{longitud\_red\_km} ($16$ y $15$); ninguna variable dinámica tiene un VIF superior a $5$, de modo que la colinealidad no explica la ausencia de significancia de las variables semanales.
+
+El desempeño de Random Forest es coherente con lo anterior. La búsqueda de hiperparámetros (Tabla~\ref{tab:tuning_rf} y Figura~\ref{fig:tuning_rf}) seleccionó el mayor tamaño de nodo ($50$) en ambos indicadores, con el valor mínimo de \texttt{mtry} ($2$) en SAIDI y \texttt{mtry}~$=4$ en SAIFI, configuraciones de las más regularizadas de la grilla, que es el patrón esperado cuando la señal es débil y el modelo tiende a ajustar ruido.
 
 \begin{table}[!htbp]
 \centering
@@ -92,12 +111,12 @@ El bajo desempeño de Random Forest es coherente con lo anterior. La búsqueda d
     \label{fig:tuning_rf}
 \end{figure}
 
-La validación de origen móvil (Tabla~\ref{tab:origen_movil}) repite la estimación en cuatro cortes, con la selección de hiperparámetros anidada en el pasado de cada uno. La persistencia es el peor pronóstico en los ocho casos. Entre los demás, ningún modelo domina: en SAIDI, Random Forest obtiene el menor error en los dos primeros cortes, la media del cuadrante en el tercero y FE de cuadrante en el cuarto; en SAIFI, Random Forest es mejor en los dos primeros y la media del cuadrante en los dos últimos. Las diferencias entre FE, \emph{Pooled} OLS, Random Forest y la media del cuadrante son pequeñas frente a la variación entre cortes, mientras que la ventaja de todos ellos sobre la persistencia es grande y sistemática. La configuración elegida para el Random Forest también varía entre cortes, lo que confirma que el ajuste de hiperparámetros no encuentra una estructura estable.
+La validación de origen móvil (Tabla~\ref{tab:origen_movil}) repite la estimación en cuatro cortes, con la selección de hiperparámetros anidada en el pasado de cada uno y una grilla reducida ($\texttt{mtry}\in\{3,6,10,16\}$; tamaño mínimo de nodo $\in\{10,50\}$), por lo que sus configuraciones no coinciden necesariamente con las de la Tabla~\ref{tab:tuning_rf}. En SAIDI, FE de cuadrante y \emph{Pooled} OLS superan a la media del cuadrante en los cuatro cortes; Random Forest obtiene el menor error en dos de ellos, \emph{Pooled} OLS en uno y la persistencia en el primero, mientras que en el tercer corte el Random Forest es peor que la media, lo que ilustra su mayor variabilidad. En SAIFI, la media del cuadrante tiene el menor error en dos de los cuatro cortes, FE en uno y Random Forest en el primero, con diferencias mínimas entre la media y FE. Las diferencias entre modelos son pequeñas frente a la variación entre cortes. Como se indicó en la Sección~\ref{sec:validacion_modelo}, los cortes no son réplicas independientes y la cuarta ventana coincide con once semanas del periodo de prueba.
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Validación de origen móvil: RMSE en las doce semanas siguientes a cada corte (escala $\log(1+y)$)}
+\caption{Validación de origen móvil: RMSE de los pronósticos a una semana en las doce semanas siguientes a cada corte (escala $\log(1+y)$)}
 \label{tab:origen_movil}
 \begin{adjustbox}{max width=\linewidth}
 \input{tablas/tab_origen_movil.tex}
@@ -107,22 +126,62 @@ La validación de origen móvil (Tabla~\ref{tab:origen_movil}) repite la estimac
 \noindent\footnotesize\textit{Nota:} en cada corte, modelos, media del cuadrante e hiperparámetros del Random Forest se estiman solo con las semanas anteriores; en negrita, el menor RMSE de cada fila.
 \end{table}
 
-\subsection{Pronóstico de la ocurrencia de falla}
-\label{sec:resultados_ocurrencia}
+\subsection{Verificación de la generalización}
+\label{sec:generalizacion}
+Además del contraste con las referencias, se verificó que los modelos no estuvieran sobreajustados al entrenamiento ni sesgados en la prueba, mediante tres comprobaciones.
 
-Los modelos anteriores pronostican la magnitud \textit{condicional} a que ocurra al menos una falla. Para completar el esquema en dos partes señalado en la Sección~\ref{sec:segmentacion_analitica}, se estimó un clasificador Random Forest de la ocurrencia de falla (\texttt{hubo\_falla}) sobre el panel completo, con las mismas predictoras \emph{ex ante} más el indicador de falla de la semana anterior. La Tabla~\ref{tab:ocurrencia} lo compara con tres referencias. En el periodo de prueba, en el que el $40{.}2$~\% de las semanas--cuadrante registró al menos una falla, el clasificador alcanza un AUC de $0{.}835$ y un AUC de precisión--exhaustividad de $0{.}773$, muy por encima de la persistencia ($0{.}721$). Sin embargo, la tasa histórica de falla de cada cuadrante en el entrenamiento, que no usa ninguna variable semanal, discrimina ligeramente mejor (AUC de $0{.}845$) y está mejor calibrada (Brier de $0{.}158$ frente a $0{.}162$); la diferencia de AUC es pequeña pero su intervalo excluye el cero ($-0{.}027$ a $-0{.}002$). El Random Forest supera, en cambio, a la regresión logística con las mismas predictoras.
+La primera se refiere a la parada de los árboles. El Random Forest no se poda: cada árbol crece hasta que sus nodos terminales alcanzan el tamaño mínimo, que junto con \texttt{mtry} controla la regularización. Con $\texttt{mtry}=2$ y nodos de cinco observaciones, el error del Random Forest de SAIDI en la parte de ajuste de la validación interna es de $0{.}0055$ y en la parte de validación de $0{.}0083$, una brecha que indica sobreajuste; con nodos de cincuenta observaciones, la brecha desaparece ($0{.}0090$ frente a $0{.}0081$). La validación temporal interna eligió nodos de $50$ observaciones en ambos indicadores, con $\texttt{mtry}=2$ en SAIDI y $\texttt{mtry}=4$ en SAIFI (Tabla~\ref{tab:tuning_rf}).
+
+La segunda compara el error en entrenamiento y en prueba (Tabla~\ref{tab:generalizacion}). En todos los modelos el RMSE de prueba es menor que el de entrenamiento, con razones entre $0{.}78$ y $0{.}87$, como ocurre también con la media del cuadrante ($0{.}82$ en SAIDI y $0{.}80$ en SAIFI), porque el periodo de prueba registró una afectación media menor. Ningún modelo se degrada más que esa referencia, lo que descarta un sobreajuste que se manifieste fuera de muestra; para el Random Forest, el error de entrenamiento se calcula fuera de bolsa.
+
+La tercera examina el sesgo. Como la afectación media del periodo de prueba fue menor que la del entrenamiento, todos los pronósticos de magnitud la sobreestiman en promedio, incluida la media del cuadrante ($12{.}7$~\% en SAIDI y $18{.}4$~\% en SAIFI, en la escala logarítmica). En SAIDI, \emph{Pooled} OLS y FE sobreestiman menos que esa referencia ($6{.}9$ y $8{.}3$~\%), y el Random Forest bastante más ($24{.}7$~\%); en SAIFI, los modelos lineales sobreestiman en una proporción similar a la de la media ($16{.}6$ y $19{.}0$~\%) y el Random Forest de nuevo más ($53{.}3$~\%). Por deciles de valor pronosticado, FE sigue de cerca a los valores observados en los nueve primeros deciles de SAIDI, con una leve subestimación, y sobreestima el decil superior ($0{.}0162$ frente a $0{.}0098$): anticipa semanas de mucha afectación que no siempre se materializan, y es ese decil el que explica el sesgo medio. El clasificador de ocurrencia, por su parte, está calibrado (Figura~\ref{fig:calibracion_ocurrencia}); en una reestimación con nodos mínimos de cincuenta observaciones, su AUC fuera de bolsa en entrenamiento es de $0{.}853$ y en prueba de $0{.}849$, y la tasa media pronosticada ($37{.}9$~\%) se ubica levemente por debajo de la observada ($40{.}2$~\%).
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Ocurrencia de falla en el periodo de prueba: discriminación, calibración y comparación con referencias ($N=5\,504$)}
+\caption{Error en entrenamiento y en prueba, y sesgo en prueba, de los modelos de magnitud (escala $\log(1+y)$)}
+\label{tab:generalizacion}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+\textbf{Indicador} & \textbf{Modelo} & \textbf{RMSE entrenamiento} & \textbf{RMSE prueba} & \textbf{Razón prueba/entrenamiento} & \textbf{Sesgo en prueba (\%)} \\
+\midrule
+SAIDI & Media del cuadrante & $0{.}0118$ & $0{.}0096$ & $0{.}82$ & $12{.}7$ \\
+ & \emph{Pooled} OLS & $0{.}0108$ & $0{.}0090$ & $0{.}83$ & $6{.}9$ \\
+ & FE de cuadrante & $0{.}0104$ & $0{.}0090$ & $0{.}86$ & $8{.}3$ \\
+ & Random Forest & $0{.}0100$ & $0{.}0087$ & $0{.}87$ & $24{.}7$ \\
+\addlinespace
+SAIFI & Media del cuadrante & $0{.}0032$ & $0{.}0026$ & $0{.}80$ & $18{.}4$ \\
+ & \emph{Pooled} OLS & $0{.}0034$ & $0{.}0026$ & $0{.}78$ & $16{.}6$ \\
+ & FE de cuadrante & $0{.}0032$ & $0{.}0026$ & $0{.}81$ & $19{.}0$ \\
+ & Random Forest & $0{.}0033$ & $0{.}0028$ & $0{.}85$ & $53{.}3$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} semanas con falla; muestra común de prueba. Sesgo: promedio de (pronóstico $-$ observado) como porcentaje del valor medio observado en prueba; positivo indica sobreestimación. RMSE de entrenamiento del Random Forest calculado fuera de bolsa. Cálculo reproducible en \texttt{Etapa5\_12\_generalizacion\_escalas.R}.
+\end{table}
+
+\subsection{Pronóstico de la ocurrencia de falla}
+\label{sec:resultados_ocurrencia}
+
+Los modelos anteriores pronostican la magnitud \textit{condicional} a que ocurra al menos una falla. Para completar el esquema en dos partes señalado en la Sección~\ref{sec:segmentacion_analitica}, se estimó un clasificador Random Forest de la ocurrencia de falla (\texttt{hubo\_falla}) sobre el panel completo, con las mismas predictoras \emph{ex ante} más el indicador de falla de la semana anterior. La Tabla~\ref{tab:ocurrencia} lo compara con tres referencias. En el periodo de prueba, en el que el $40{.}2$~\% de las semanas--cuadrante registró al menos una falla, el clasificador alcanza un AUC de $0{.}845$ y un AUC de precisión--exhaustividad de $0{.}785$, muy por encima de la persistencia ($0{.}721$). Sin embargo, la tasa histórica de falla de cada cuadrante en el entrenamiento, que no usa ninguna variable semanal, discrimina igual (AUC de $0{.}845$) y tiene una calibración equivalente (Brier de $0{.}158$ frente a $0{.}157$); la diferencia de AUC es nula y su intervalo incluye el cero ($-0{.}016$ a $0{.}006$). El Random Forest supera, en cambio, a la regresión logística con las mismas predictoras (AUC de $0{.}825$; diferencia de $0{.}020$, con intervalo de $0{.}012$ a $0{.}029$).
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Ocurrencia de falla en el periodo de prueba: discriminación, calibración y comparación con referencias ($N=5\,504$ observaciones cuadrante--semana en $T=16$ semanas calendario)}
 \label{tab:ocurrencia}
 \begin{adjustbox}{max width=\linewidth}
 \input{tablas/tab_ocurrencia.tex}
 \end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} diferencias de AUC y de Brier entre los modelos indicados, con los límites del intervalo de confianza del $95$~\% por remuestreo de bloques de semanas.
 \end{table}
 
-Las probabilidades del clasificador están razonablemente calibradas (Figura~\ref{fig:calibracion_ocurrencia}): en el decil de mayor probabilidad la tasa observada de falla es del $90{.}6$~\%, para una probabilidad media pronosticada del $86{.}4$~\%, y en el decil más bajo es del $2{.}2$~\%, con ligera subestimación en los deciles altos. La utilidad operativa se evaluó como lo haría una cuadrilla con capacidad fija (Tabla~\ref{tab:topk}): si cada semana se atendieran los diez cuadrantes de mayor probabilidad, el $92{.}5$~\% de ellos habría registrado efectivamente una falla y se habría cubierto el $37{.}6$~\% del SAIDI semanal; con la tasa histórica, el $97{.}5$~\% y el $36{.}5$~\%, respectivamente. Con treinta cuadrantes, las cuatro reglas capturan entre el $53$ y el $56$~\% del SAIDI semanal.
+Las probabilidades del clasificador están razonablemente calibradas (Figura~\ref{fig:calibracion_ocurrencia}): en el decil de mayor probabilidad la tasa observada de falla es del $90{.}2$~\%, para una probabilidad media pronosticada del $88{.}3$~\%, y en el decil más bajo es del $1{.}5$~\%, con ligera subestimación en los deciles altos. La utilidad operativa se evaluó como lo haría una cuadrilla con capacidad fija (Tabla~\ref{tab:topk}): si cada semana se atendieran los diez cuadrantes de mayor probabilidad, el $94{.}4$~\% de ellos habría registrado efectivamente una falla y se habría cubierto el $16{.}2$~\% del SAIDI y el $32{.}0$~\% del SAIFI semanales; con la tasa histórica, el $97{.}5$~\% de aciertos, el $16{.}9$~\% del SAIDI y el $33{.}2$~\% del SAIFI. Con treinta cuadrantes, las cuatro reglas capturan entre el $32$ y el $37$~\% del SAIDI semanal y entre el $53$ y el $58$~\% del SAIFI, y el Random Forest es la que menos captura. La captura de SAIDI es menor que la de SAIFI porque una parte importante de la duración se concentra en eventos largos y poco predecibles.
 
 \begin{figure}[!htbp]
     \centering
@@ -141,14 +200,14 @@ Las probabilidades del clasificador están razonablemente calibradas (Figura~\re
 \end{adjustbox}
 \end{table}
 
-La ocurrencia de falla es, por tanto, pronosticable con una precisión útil, pero esa capacidad proviene casi por completo de la propensión histórica de cada cuadrante: las variables semanales no mejoran el orden que ya ofrece la tasa histórica. La probabilidad semanal sirve para ordenar los cuadrantes según su riesgo de falla la semana siguiente, y el valor añadido del clasificador sobre una regla histórica simple no quedó demostrado.
+La Tabla~\ref{tab:topk} incluye también el orden semanal según la probabilidad de la binomial negativa del número de eventos (Sección~\ref{sec:resultados_conteo}): con diez cuadrantes acierta en el $96{.}9$~\% y cubre el $17{.}2$~\% del SAIDI y el $33{.}2$~\% del SAIFI, y con treinta cubre el $37{.}9$~\% del SAIDI, la mayor proporción de los criterios comparados. La ocurrencia de falla es, por tanto, pronosticable con una precisión útil, pero esa capacidad proviene casi por completo de la propensión histórica de cada cuadrante: las variables semanales no mejoran el orden que ya ofrece la tasa histórica. La probabilidad semanal sirve para ordenar los cuadrantes según su riesgo de falla la semana siguiente, pero el clasificador no mejora ni la discriminación ni la captura de una regla histórica simple.
 
-La Tabla~\ref{tab:pronostico_incondicional} evalúa la combinación de ambos componentes (ecuación~\eqref{eq:pronostico_incondicional}) sobre las $5\,504$ observaciones del periodo de prueba, con y sin falla, en la escala original del indicador. En SAIDI, el pronóstico de dos partes redujo el RMSE en un $15{.}8$~\% frente al promedio histórico del cuadrante (intervalo de $7{.}2$ a $28{.}8$~\%; $p<0{.}001$) y en un $24{.}8$~\% frente a la persistencia ($p=0{.}008$). En SAIFI superó a la persistencia ($p<0{.}001$), pero no se demostró una mejora sobre el promedio del cuadrante ($0{.}2$~\%; $p=0{.}77$). El modelo Tweedie de un solo paso mejora a ambas referencias en SAIDI, pero no al pronóstico de dos partes.
+La Tabla~\ref{tab:pronostico_incondicional} evalúa la combinación de ambos componentes (Ecuación~\eqref{eq:pronostico_incondicional}) sobre las $5\,504$ observaciones del periodo de prueba, con y sin falla, en la escala original del indicador. Todas las observaciones tienen pronóstico: $5\,168$ provienen del efecto fijo de su cuadrante y las $336$ de los $21$ cuadrantes sin fallas en el entrenamiento usan la regla de la Sección~\ref{sec:pronostico_incondicional}. En SAIDI, el pronóstico de dos partes redujo el RMSE en un $17{.}6$~\% frente al promedio histórico del cuadrante (intervalo de $14{.}1$ a $24{.}5$~\%; valor-p $<0{.}001$) y en un $20{.}3$~\% frente a la persistencia (valor-p $<0{.}001$). La variante que reemplaza el clasificador por la tasa histórica obtiene prácticamente el mismo error (diferencia del $0{.}8$~\%; valor-p de $0{.}466$), de modo que la mejora proviene de combinar ocurrencia y magnitud, y no específicamente del Random Forest. El modelo Tweedie de un solo paso obtiene el menor RMSE de SAIDI ($0{.}00550$): un $5{.}4$~\% menos que el pronóstico de dos partes (valor-p $<0{.}001$) y un $22{.}0$~\% menos que la media del cuadrante, aunque con un MAE algo mayor y peor ordenamiento de las semanas (Spearman de $0{.}478$ frente a $0{.}584$). En SAIFI, el pronóstico de dos partes superó a la persistencia ($27{.}5$~\%; valor-p $<0{.}001$), pero no se demostró una mejora sobre el promedio del cuadrante ($0{.}9$~\%; intervalo de $-0{.}4$ a $2{.}2$~\%; valor-p de $0{.}223$), y el modelo Tweedie fue un $10{.}8$~\% peor que ese promedio (valor-p de $0{.}004$). Sin la semana parcial, las conclusiones no cambian (mejoras frente a la media del $18{.}0$~\% en SAIDI, con valor-p $<0{.}001$, y del $0{.}4$~\% en SAIFI, con valor-p de $0{.}354$).
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Pronóstico incondicional de la afectación semanal sobre todas las semanas de prueba (escala original; $N=5\,504$)}
+\caption{Pronóstico incondicional de la afectación semanal sobre todas las observaciones de prueba (escala original; $N=5\,504$ observaciones cuadrante--semana en $T=16$ semanas calendario)}
 \label{tab:pronostico_incondicional}
 \begin{adjustbox}{max width=\linewidth}
 \input{tablas/tab_incondicional.tex}
@@ -160,15 +219,118 @@ La Tabla~\ref{tab:pronostico_incondicional} evalúa la combinación de ambos com
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} el pronóstico ``Cero'' asigna afectación nula a todas las semanas. Potencia del modelo Tweedie elegida en las últimas doce semanas del entrenamiento ($1{.}2$). Diebold--Mariano semanal e intervalos por remuestreo de bloques como en la Tabla~\ref{tab:diebold_mariano}.
+\noindent\footnotesize\textit{Nota:} el pronóstico ``Cero'' asigna afectación nula a todas las semanas. Potencia del modelo Tweedie elegida en las últimas doce semanas del entrenamiento ($1{.}2$ en ambos indicadores). Diebold--Mariano semanal y límites del intervalo de confianza del $95$~\% por remuestreo de bloques como en la Tabla~\ref{tab:diebold_mariano}; contrastes sobre las $16$ semanas.
 \end{table}
 
-Este resultado matiza la conclusión obtenida para la magnitud condicional, y su lectura requiere una precaución. La ventaja se concentra en el error cuadrático, que pondera las semanas de mayor afectación: en el error absoluto el mejor pronóstico es el trivial de afectación nula, porque el $60$~\% de las semanas de prueba no registra fallas y el MAE premia a la mediana. El pronóstico de dos partes también reduce el RMSE del pronóstico nulo en un $9{.}5$~\%. La ganancia proviene del componente de ocurrencia ---cuándo es esperable que el cuadrante se aparte de su nivel habitual---, mientras que la magnitud de la afectación, una vez ocurre la falla, sigue sin ser anticipable con la información disponible.
+La elección entre pronósticos depende de la función de pérdida, que a su vez depende del uso de la predicción. El RMSE pondera las semanas de mayor afectación, que son las que más pesan en el indicador anual y en las compensaciones; por eso es el criterio adoptado para comparar pronósticos destinados a anticipar la afectación. El MAE, en cambio, premia acertar la semana típica: como el $60$~\% de las semanas de prueba no registra fallas, el mejor pronóstico en MAE es el trivial de afectación nula, que sería apropiado solo si el costo de equivocarse creciera linealmente y no importara anticipar las semanas extremas. El pronóstico de dos partes apenas reduce el RMSE del pronóstico nulo en SAIDI ($0{.}4$~\%; valor-p de $0{.}774$), mientras que en SAIFI sí lo hace ($12{.}5$~\%; valor-p de $0{.}018$): la mayor parte del error cuadrático proviene de unas pocas semanas con interrupciones muy largas que ningún pronóstico anticipa. La ganancia frente al promedio del cuadrante proviene, por tanto, del componente de ocurrencia, que anticipa cuándo es esperable que el cuadrante se aparte de su nivel habitual, y, en SAIDI, del arrastre de los eventos abiertos, mientras que la magnitud de los eventos nuevos sigue sin ser anticipable con la información disponible.
+
+\subsection{Interrupciones abiertas y eventos nuevos en el SAIDI}
+\label{sec:resultados_arrastre}
+
+El pronóstico de dos partes combina la probabilidad de que \textit{inicie} una falla con la magnitud del SAIDI total, pero el SAIDI de una semana puede ser positivo sin que inicie ningún evento, por las horas de interrupciones que siguen abiertas. En $D_{\mathrm{mod}}$, $14\,807$ observaciones cuadrante--semana tienen SAIDI positivo, pero solo en $13\,351$ inicia algún evento: en $1\,456$ ($4{.}0$~\% del panel) toda la afectación proviene de eventos iniciados antes. El arrastre aporta el $24{.}8$~\% de las horas-usuario del periodo, el $26{.}4$~\% en el entrenamiento y el $15{.}3$~\% en la prueba, y al cierre de una semana típica permanecen abiertos unos $51$ eventos. La Tabla~\ref{tab:arrastre} evalúa el pronóstico que modela por separado ambos componentes (Ecuación~\eqref{eq:arrastre}).
+
+\begin{table}[!htbp]
+\centering
+\footnotesize
+\caption{Pronóstico separado de las interrupciones abiertas (arrastre) y de los eventos nuevos en el SAIDI (escala original; $N=5\,504$ observaciones cuadrante--semana en $T=16$ semanas calendario)}
+\label{tab:arrastre}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+\textbf{Componente} & \textbf{Pronóstico} & \textbf{RMSE} & \textbf{MAE} & \textbf{Spearman} \\
+\midrule
+SAIDI total & Media del cuadrante & $0{.}00706$ & $0{.}00177$ & $0{.}559$ \\
+ & Dos partes (total) & $0{.}00582$ & $0{.}00153$ & $0{.}584$ \\
+ & Tweedie & $\mathbf{0{.}00550}$ & $0{.}00160$ & $0{.}478$ \\
+ & Arrastre (Kaplan--Meier común) $+$ nuevos (dos partes) & $0{.}00573$ & $0{.}00140$ & $0{.}612$ \\
+ & Arrastre (Kaplan--Meier por familia) $+$ nuevos (dos partes) & $0{.}00553$ & $\mathbf{0{.}00138}$ & $\mathbf{0{.}614}$ \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Componentes por separado}} \\
+Arrastre & Kaplan--Meier común calibrado & $0{.}00179$ & -- & $r=0{.}73$ \\
+ & Kaplan--Meier por familia calibrado & $0{.}00115$ & -- & $r=0{.}77$ \\
+ & Cero & $0{.}00130$ & -- & -- \\
+ & Media del cuadrante & $0{.}00436$ & -- & $r=0{.}01$ \\
+Nuevos & Dos partes & $0{.}00532$ & -- & $r=0{.}32$ \\
+ & Media del cuadrante & $0{.}00537$ & -- & $r=0{.}32$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{4pt}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\multicolumn{5}{@{}l}{\textit{Contrastes del pronóstico separado (Diebold--Mariano semanal y remuestreo por bloques)}} \\
+\textbf{Comparación} & \makecell[c]{\textbf{Mejora del}\\\textbf{RMSE (\%)}} & \textbf{Valor-p} & \makecell[c]{\textbf{Límite}\\\textbf{inferior (\%)}} & \makecell[c]{\textbf{Límite}\\\textbf{superior (\%)}} \\
+\midrule
+\multicolumn{5}{@{}l}{\textit{Arrastre común $+$ nuevos}} \\
+Frente a la media del cuadrante & $18{.}7$ & $<0{.}001$ & $11{.}4$ & $27{.}5$ \\
+Frente a dos partes (total) & $1{.}4$ & $0{.}723$ & $-7{.}2$ & $9{.}0$ \\
+Frente a Tweedie & $-4{.}2$ & $0{.}325$ & $-13{.}4$ & $1{.}9$ \\
+\addlinespace
+\multicolumn{5}{@{}l}{\textit{Arrastre por familia $+$ nuevos}} \\
+Frente a la media del cuadrante & $21{.}6$ & $<0{.}001$ & $16{.}7$ & $29{.}7$ \\
+Frente a dos partes (total) & $4{.}9$ & $0{.}044$ & $0{.}4$ & $10{.}0$ \\
+Frente a Tweedie & $-0{.}5$ & $0{.}823$ & $-5{.}1$ & $2{.}5$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} Spearman entre observado y pronosticado; en los componentes, $r$ es la correlación de Pearson. Kaplan--Meier calibrado con el factor estimado en el entrenamiento ($\hat{k}=0{.}92$ con la curva común y $0{.}96$ con las curvas por familia). Familia: prefijo alfabético del código del elemento fallado (once grupos). Límites del intervalo de confianza del $95$~\% de la mejora porcentual del RMSE, por remuestreo de bloques móviles de tres semanas. En negrita, el mejor valor de cada columna entre los pronósticos no triviales. Cálculo reproducible en \texttt{Etapa5\_13\_respuesta\_jurados.R}.
+\end{table}
+
+El pronóstico separado reduce el error cuadrático de la media del cuadrante en un $18{.}7$~\% (valor-p $<0{.}001$), una mejora del mismo orden que la del pronóstico de dos partes del SAIDI total, del que no se distingue estadísticamente, y no es significativamente peor que el Tweedie. Sus ventajas están en otras dimensiones: es prácticamente insesgado en el total de horas (sesgo medio de $-2{.}2\times10^{-5}$), tiene el menor error absoluto de los pronósticos no triviales y el mejor ordenamiento de las observaciones de prueba (Spearman de $0{.}612$), y descompone el pronóstico en dos cantidades que el operador puede usar por separado. El componente de arrastre se anticipa bien: el pronóstico construido con los eventos abiertos al cierre de la semana y su duración residual de Kaplan--Meier se correlaciona en $0{.}73$ con las horas de arrastre observadas y reduce el error de la media del cuadrante en ese componente en un $59$~\% (valor-p $<0{.}001$). Tiende, sin embargo, a sobrestimar las horas, porque las interrupciones del periodo de prueba fueron más cortas que las del entrenamiento (suma pronosticada de $1{.}49$ frente a $1{.}09$ observada, con el factor de calibración), y por eso su RMSE no es menor que el del pronóstico nulo de ese componente. El componente de eventos nuevos, en cambio, apenas se anticipa: el pronóstico de dos partes mejora la media del cuadrante en un $0{.}9$~\% (valor-p de $0{.}010$) y su correlación con lo observado es de $0{.}32$, igual a la de esa media.
+
+La sobreestimación del arrastre se debe en buena parte a que una sola curva de duración mezcla elementos con tiempos de restablecimiento muy distintos: la duración mediana va de $2{.}1$~horas en los elementos de código RC a $8{.}1$~horas en los de código numérico, y la proporción de interrupciones de más de un día, del $5{.}6$ al $27{.}9$~\%. Al estimar una curva de Kaplan--Meier por familia de código del elemento fallado, con las mismas reglas de censura, el error del componente de arrastre se reduce en un $36$~\% (valor-p de $0{.}078$; intervalo por bloques de $16$ a $47$~\%), la correlación sube a $0{.}77$, la sobreestimación baja a un $23$~\% y el pronóstico ya mejora al nulo en ese componente, aunque sin significancia. Con esa curva, el pronóstico separado del SAIDI alcanza el error cuadrático del Tweedie (RMSE de $0{.}00553$ frente a $0{.}00550$; valor-p de $0{.}823$), supera al de dos partes del SAIDI total en un $4{.}9$~\% (valor-p de $0{.}044$) y a la media del cuadrante en un $21{.}6$~\%, y conserva el menor error absoluto y el mejor ordenamiento. Como el resto de esta sección, la variante se especificó después de la primera evaluación, de modo que su ventaja es evidencia complementaria (Sección~\ref{sec:conteo_metodo}).
+
+Estos resultados precisan de dónde proviene la ventaja de los modelos de magnitud. Sin los rezagos de la respuesta, el modelo FE de magnitud de SAIDI es un $0{.}7$~\% peor que la media del cuadrante (valor-p de $0{.}003$); con ellos, un $6{.}3$~\% mejor. Toda la mejora proviene, por tanto, del rezago propio. Esa mejora es mayor en las semanas que inician con eventos abiertos ($7{.}7$~\%) que en las demás ($5{.}6$~\%), de modo que el rezago no solo transmite las horas de eventos abiertos, sino también la actividad reciente del cuadrante. Con la descomposición explícita, la información del arrastre deja de estar implícita en un rezago y pasa a ser un pronóstico propio, construido con información conocida al emitirlo.
+
+\subsection{Modelos de conteo y naturaleza de las respuestas}
+\label{sec:resultados_conteo}
+
+La Tabla~\ref{tab:conteo} contrasta el esquema de dos partes con modelos que respetan el soporte de cada respuesta (Sección~\ref{sec:conteo_metodo}). Para el número de eventos que inician en la semana, la binomial negativa con nivel histórico del cuadrante mejora a la Poisson en $3\,130$ unidades de AIC, con una dispersión estimada de $\hat\theta=2{.}0$, y la versión inflada en ceros no mejora el ajuste: su probabilidad estimada de cero estructural es prácticamente nula y su AIC es el mismo. El exceso de ceros del panel se explica, por tanto, por la sobredispersión de los conteos y por la heterogeneidad entre cuadrantes, no por un régimen de ceros estructurales. Como modelo de ocurrencia, la binomial negativa alcanza un AUC de $0{.}853$, ligeramente mayor que el del Random Forest y el de la tasa histórica ($0{.}845$ en ambos; diferencias de $0{.}008$, con intervalos por bloques de $0{.}003$ a $0{.}019$ y de $0{.}0003$ a $0{.}010$), y un Brier de $0{.}154$, menor que el de la tasa histórica (valor-p de $0{.}015$) y no distinguible del del Random Forest (valor-p de $0{.}250$). Además de discriminar algo mejor, el modelo de conteo es interpretable: la falla en la semana anterior multiplica la tasa esperada de eventos por $1{.}43$, y la precipitación acumulada de las cuatro semanas previas es significativa (valor-p $<0{.}001$), un efecto climático que el clasificador binario no permitía leer. Como este modelo se especificó después de la primera evaluación, su ventaja sobre el clasificador es evidencia complementaria y no una nueva prueba independiente (Sección~\ref{sec:conteo_metodo}). Al sustituir la probabilidad del Random Forest por la de la binomial negativa, el pronóstico de dos partes no cambia: mejora la media del cuadrante en un $17{.}3$~\% en SAIDI y no la mejora en SAIFI.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Modelos de conteo para el número de eventos y para el SAIFI ($N=5\,504$ observaciones cuadrante--semana de prueba en $T=16$ semanas calendario)}
+\label{tab:conteo}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\multicolumn{6}{@{}l}{\textit{Número de eventos que inician en la semana}} \\
+\textbf{Modelo} & \textbf{AIC} & \textbf{AUC} & \textbf{Brier} & \makecell[c]{\textbf{RMSE del}\\\textbf{conteo}} & \makecell[c]{\textbf{Semanas sin}\\\textbf{eventos (\%)}} \\
+\midrule
+Observado & -- & -- & -- & -- & $59{.}8$ \\
+Media o tasa histórica del cuadrante & -- & $0{.}845$ & $0{.}158$ & $1{.}54$ & -- \\
+Random Forest (clasificador) & -- & $0{.}845$ & $0{.}157$ & -- & -- \\
+Regresión logística & -- & $0{.}825$ & $0{.}169$ & -- & -- \\
+Poisson (nivel histórico) & $61\,975$ & $0{.}853$ & $0{.}154$ & $1{.}52$ & $57{.}8$ \\
+Binomial negativa (nivel histórico) & $58\,845$ & $\mathbf{0{.}853}$ & $\mathbf{0{.}154}$ & $\mathbf{1{.}51}$ & $62{.}3$ \\
+Binomial negativa inflada en ceros (nivel histórico) & $58\,847$ & $0{.}853$ & $0{.}154$ & $1{.}51$ & $62{.}3$ \\
+\midrule
+\multicolumn{6}{@{}l}{\textit{SAIFI incondicional (escala original)}} \\
+\textbf{Modelo} & \multicolumn{2}{r}{\textbf{RMSE}} & \multicolumn{3}{r}{\textbf{Frente a la media del cuadrante}} \\
+\midrule
+Media del cuadrante & \multicolumn{2}{r}{$0{.}00169$} & \multicolumn{3}{r}{--} \\
+Dos partes (RF $\times$ FE) & \multicolumn{2}{r}{$\mathbf{0{.}00167}$} & \multicolumn{3}{r}{$0{.}9$~\% (valor-p $=0{.}223$)} \\
+Binomial negativa de usuarios afectados & \multicolumn{2}{r}{$0{.}00177$} & \multicolumn{3}{r}{$-5{.}2$~\% (valor-p $=0{.}005$)} \\
+Tweedie & \multicolumn{2}{r}{$0{.}00187$} & \multicolumn{3}{r}{$-10{.}8$~\% (valor-p $=0{.}004$)} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} nivel histórico: logaritmo del número medio de eventos del cuadrante en el entrenamiento. AUC y Brier de los modelos de conteo calculados con $1-P(N=0)$. La probabilidad estimada de cero estructural del modelo inflado es menor que $10^{-8}$. La binomial negativa de usuarios afectados usa como \emph{offset} el logaritmo de los usuarios totales del sistema ($\hat\theta=0{.}12$). Cálculo reproducible en \texttt{Etapa5\_13\_respuesta\_jurados.R} y \texttt{Etapa5\_13b\_dos\_partes\_bn.R}.
+\end{table}
+
+En el SAIFI, que es una tasa de conteos, la binomial negativa de usuarios afectados no mejora el pronóstico: es un $5{.}2$~\% peor que la media del cuadrante (valor-p de $0{.}005$) y un $6{.}1$~\% peor que el de dos partes, aunque supera al Tweedie. La razón es la extrema sobredispersión del número de usuarios afectados ($\hat\theta=0{.}12$): un mismo evento puede afectar a diez o a diez mil usuarios según el elemento que falla, y ninguna predictora disponible anticipa esa diferencia. En el SAIDI, cuyo numerador acumula horas y no es un conteo, el modelo que respeta su construcción es el Tweedie, que representa el indicador como una suma de un número Poisson de eventos con duración gamma (Ecuación~\eqref{eq:tweedie}) y obtiene el menor error cuadrático (Tabla~\ref{tab:pronostico_incondicional}). En síntesis, cada respuesta se trató según su naturaleza: la ocurrencia y el número de eventos como conteos, el SAIFI como una tasa de conteos y el SAIDI como una variable semicontinua, con el arrastre de los eventos abiertos separado de los eventos nuevos. Las conclusiones del pronóstico no dependen de esa elección: en todas las formulaciones, la ocurrencia y el arrastre son anticipables, y la magnitud de los eventos nuevos no lo es.
 
 \subsection{Sensibilidad al clima extremo}
 \label{sec:resultados_clima_extremo}
 
-La Tabla~\ref{tab:clima_extremo} compara la especificación \emph{ex ante} de referencia con la que añade los seis indicadores de clima extremo descritos en la Sección~\ref{sec:construccion_predictoras}. En la magnitud semanal, los indicadores no modificaron el error de prueba de los efectos fijos de cuadrante y no resultaron conjuntamente significativos en ninguno de los dos indicadores (prueba de Wald con errores agrupados por cuadrante, $p=0{.}52$ en SAIDI y $p=0{.}97$ en SAIFI). En la ocurrencia de falla, su inclusión elevó el AUC del clasificador de $0{.}836$ a $0{.}838$, una mejora mínima aunque estadísticamente significativa según la prueba de DeLong ($p=0{.}025$).
+La Tabla~\ref{tab:clima_extremo} compara la especificación \emph{ex ante} de referencia con la que añade los seis indicadores de clima extremo descritos en la Sección~\ref{sec:construccion_predictoras}. En la magnitud semanal, los indicadores no modificaron el error de prueba de los efectos fijos de cuadrante y no resultaron conjuntamente significativos en ninguno de los dos indicadores (prueba de Wald con errores agrupados por cuadrante, valor-p de $0{.}75$ en SAIDI y de $0{.}95$ en SAIFI). En la ocurrencia de falla, su inclusión tampoco mejoró la discriminación: el AUC del clasificador pasó de $0{.}846$ a $0{.}844$, una diferencia no significativa según la prueba de DeLong (valor-p de $0{.}079$).
 
 \begin{table}[!htbp]
 \centering
@@ -180,25 +342,25 @@ La Tabla~\ref{tab:clima_extremo} compara la especificación \emph{ex ante} de re
 \toprule
 \textbf{Componente} & \textbf{Métrica} & \textbf{Referencia} & \textbf{Con clima extremo} & \textbf{Contraste} \\
 \midrule
-Magnitud SAIDI & RMSE de prueba (FE cuadrante) & 0.1011 & 0.1011 & Wald $p=0{.}52$ \\
-Magnitud SAIFI & RMSE de prueba (FE cuadrante) & 0.00239 & 0.00239 & Wald $p=0{.}97$ \\
-Ocurrencia     & AUC de prueba (Random Forest) & 0.836 & 0.838 & DeLong $p=0{.}025$ \\
+Magnitud SAIDI & RMSE de prueba (FE cuadrante) & 0.00900 & 0.00900 & Wald, valor-p $=0{.}75$ \\
+Magnitud SAIFI & RMSE de prueba (FE cuadrante) & 0.00260 & 0.00260 & Wald, valor-p $=0{.}95$ \\
+Ocurrencia     & AUC de prueba (Random Forest) & 0.846 & 0.844 & DeLong, valor-p $=0{.}079$ \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} la referencia de ocurrencia se reestimó sobre la misma muestra que el modelo ampliado, por lo que su AUC difiere en la tercera cifra decimal del reportado en la Tabla~\ref{tab:ocurrencia}.
+\noindent\footnotesize\textit{Nota:} la referencia de ocurrencia se reestimó sobre la misma muestra que el modelo ampliado.
 \end{table}
 
-El sentido de los efectos sobre la ocurrencia matiza la lectura. En un modelo logit con errores agrupados, las semanas precedidas por días de calor o de viento extremos mostraron una menor probabilidad de falla (razones de odds de $0{.}83$ y $0{.}90$ por día extremo, $p<0{.}001$), lo que sugiere que estos indicadores capturan sobre todo el régimen estacional seco, en el que las fallas son menos frecuentes, y no un efecto mecánico directo. La precipitación solo mostró una asociación positiva en la misma semana: cada milímetro adicional de lluvia en el día más lluvioso de la semana se asoció con un aumento de cerca del $1{.}2$~\% en las odds de falla ($p=0{.}001$), equivalente a un $43$~\% para un día de $30$~mm. Con una semana de anticipación la asociación es débil y de signo contrario (razón de odds de $0{.}99$; $p=0{.}02$).
+El sentido de los efectos sobre la ocurrencia matiza la lectura. En un modelo logit con errores agrupados, las semanas precedidas por días de calor o de viento extremos mostraron una menor probabilidad de falla (razones de odds de $0{.}82$ y $0{.}89$ por día extremo; valores-p $<0{.}001$), lo que sugiere que estos indicadores capturan sobre todo el régimen estacional seco, en el que las fallas son menos frecuentes, y no un efecto mecánico directo. La precipitación solo mostró una asociación positiva en la misma semana: cada milímetro adicional de lluvia en el día más lluvioso de la semana se asoció con un aumento de cerca del $1{.}3$~\% en las odds de falla (valor-p $<0{.}001$), equivalente a un $47$~\% para un día de $30$~mm. Con una semana de anticipación la asociación es débil y de signo contrario (razón de odds de $0{.}99$; valor-p de $0{.}02$).
 
 En conjunto, el clima extremo no altera la conclusión sobre la magnitud semanal, pero indica que la lluvia intensa influye en la ocurrencia de fallas a una escala de días que la información de la semana anterior no anticipa. Su aprovechamiento operativo requeriría incorporar pronósticos meteorológicos de corto plazo, una extensión que se retoma en el Capítulo~\ref{sec:discusion}.
 
 \subsection{Explicación estructural en corte transversal}
 \label{sec:resultados_corte_transversal}
 
-Para la explicación del patrón territorial se agregó cada indicador como promedio ponderado por cuadrante a lo largo de 2024--2025 ($N=344$ cuadrantes) y se estimaron OLS, SAR y SEM con diez predictoras estructurales y de exposición. La Tabla~\ref{tab:espaciales} resume la comparación. Para SAIDI, SAR mejora el AIC del OLS en $38$ unidades, con un parámetro $\hat\rho=-0{.}32$ ($p<0{.}001$). Para SAIFI, ni la especificación de rezago ni la de error mejoran al OLS: el AIC de SEM es prácticamente igual al del OLS y $\hat\lambda=-0{.}14$ no es significativo ($p=0{.}16$).
+Para la explicación del patrón territorial se agregó cada indicador como promedio ponderado por cuadrante a lo largo de 2024--2025 ($N=344$ cuadrantes) y se estimaron OLS, SAR y SEM con diez predictoras estructurales y de exposición. La Tabla~\ref{tab:espaciales} resume la comparación. Una vez controladas esas variables, no queda dependencia espacial significativa: en SAIDI el OLS tiene el menor AIC y $\hat\rho=-0{.}11$ no es significativo (valor-p de $0{.}24$); en SAIFI, SEM mejora el AIC del OLS en menos de una unidad, con $\hat\lambda=-0{.}16$ (valor-p de $0{.}12$). En el corte transversal, el NDVI entra como promedio del periodo 2024--2025, un atributo descriptivo del cuadrante y no un insumo de pronóstico; calcularlo con la serie de último valor conocido o con la interpolada no modifica los resultados (Tabla~\ref{tab:sens_construccion_modelos}).
 
 \begin{table}[!htbp]
 \centering
@@ -210,12 +372,10 @@ Para la explicación del patrón territorial se agregó cada indicador como prom
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} la permutación repite la selección \emph{stepwise} en cada una de las $200$ réplicas; ninguna alcanzó el $R^2$ observado, de modo que el valor~$p$ es la cota $1/201$.
+\noindent\footnotesize\textit{Nota:} la permutación repite la selección \emph{stepwise} en cada una de las $200$ réplicas; ninguna alcanzó el $R^2$ observado, de modo que el valor-p es la cota $1/201$.
 \end{table}
 
-El signo negativo de $\hat\rho$ en SAIDI requiere interpretación, porque el índice de Moran de la respuesta es positivo. Las dos afirmaciones son compatibles: los cuadrantes vecinos se parecen entre sí principalmente porque comparten infraestructura y exposición, y una vez que las covariables absorben esa similitud, el remanente espacial es negativo. Una explicación plausible, no verificada con los datos disponibles, es la forma en que se asignan los eventos: cada interrupción se atribuye íntegramente al cuadrante del elemento fallado, aunque sus usuarios afectados se distribuyan sobre cuadrantes vecinos del mismo circuito, lo que concentra la afectación en un cuadrante y la sustrae de los adyacentes.
-
-El resultado de SAIDI no depende de la matriz de vecindad elegida (Tabla~\ref{tab:sensibilidad_w}): con las ocho definiciones de $\mathbf{W}$ descritas en la Sección~\ref{sec:sensibilidad_w_met}, el AIC prefirió SAR y $\hat\rho$ fue negativo y significativo en todas (entre $-0{.}22$ y $-0{.}37$, $p<0{.}001$). En SAIFI, el OLS es preferido con cinco matrices y SEM con tres, y $\hat\lambda$ es negativo pero no significativo al $5$~\% con ninguna, de modo que no hay evidencia de dependencia espacial residual una vez controlada la estructura del cuadrante.
+Los parámetros espaciales son negativos en todos los casos, aunque no significativos con la matriz de referencia. El índice de Moran de la respuesta es positivo, y ambas afirmaciones son compatibles: los cuadrantes vecinos se parecen entre sí principalmente porque comparten infraestructura y exposición, y una vez que las covariables absorben esa similitud, el remanente espacial es nulo o ligeramente negativo. La Tabla~\ref{tab:sensibilidad_w} confirma que la conclusión no depende de la matriz de vecindad: en SAIDI el OLS es preferido con siete de las ocho matrices y SAR con una, sin que $\hat\rho$ sea significativo al $5$~\% con ninguna; en SAIFI el AIC prefiere SEM con seis matrices y OLS con dos, y $\hat\lambda$ solo es significativo al $5$~\% con la matriz de seis vecinos. Tampoco hay derrames de las predictoras de los vecinos: el modelo de Durbin espacial, que añade sus rezagos espaciales, no mejora a los anteriores (Apéndice~\ref{app:ext_espacio_tiempo}).
 
 \begin{table}[!htbp]
 \centering
@@ -227,15 +387,15 @@ El resultado de SAIDI no depende de la matriz de vecindad elegida (Tabla~\ref{ta
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} todas las matrices normalizadas por filas. *** $p<0{.}001$; ** $p<0{.}01$; * $p<0{.}05$; \textsuperscript{.} $p<0{.}10$.
+\noindent\footnotesize\textit{Nota:} todas las matrices normalizadas por filas. *** valor-p $<0{.}001$; ** valor-p $<0{.}01$; * valor-p $<0{.}05$; \textsuperscript{.} valor-p $<0{.}10$.
 \end{table}
 
-El ajuste dentro de muestra es alto ($R^2=0{.}89$ para SAIDI y $0{.}84$ para SAIFI) y significativo frente a la prueba de permutación, aun cuando esta repite la selección de variables en cada réplica. Al predecir cada franja de cuadrantes con un modelo cuya selección y estimación usan solo las otras franjas, el $R^2$ desciende a $0{.}40$ para SAIDI y se mantiene en $0{.}75$ para SAIFI. Los modelos espaciales no mejoran esa capacidad de transferencia: SAR y SEM, evaluados sin usar las respuestas de la franja retenida, alcanzan $R^2$ de $0{.}39$ en SAIDI y de $0{.}73$--$0{.}74$ en SAIFI. El patrón territorial de SAIFI es, por tanto, transferible entre zonas; el de SAIDI lo es solo en parte, lo que es coherente con que la duración dependa además de factores locales de accesibilidad y capacidad de respuesta que el modelo no observa. La preferencia de SAR en SAIDI mejora la descripción de los datos observados, pero no la predicción de zonas nuevas. Las Tablas~\ref{tab:cross_section_saidi} y~\ref{tab:cross_section_saifi} presentan los coeficientes del modelo OLS completo, cuyos valores~$p$ no están afectados por la selección, e indican qué variables retiene la selección paso a paso.
+Conviene distinguir tres cifras que miden cosas distintas. El ajuste \textit{dentro de muestra} del OLS completo es alto en SAIFI ($R^2=0{.}817$) y moderado en SAIDI ($0{.}360$), lo que es coherente con que la duración de cada evento, y en particular la de los eventos muy largos, dependa de factores que las variables estructurales no observan; ambos ajustes son significativos frente a la prueba de permutación, aun cuando esta repite la selección de variables en cada réplica. La \textit{validación espacial}, en cambio, predice cada franja de latitud con un modelo estimado y, en su caso, seleccionado sin las respuestas de esa franja: el $R^2$ es de $0{.}309$ para SAIDI con el OLS completo ($0{.}281$ si la selección paso a paso se repite dentro de cada franja) y de $0{.}750$ y $0{.}751$ para SAIFI con las mismas dos variantes. Por último, la preferencia por AIC es un criterio de ajuste: los modelos espaciales no mejoran la transferencia a franjas retenidas ($0{.}307$ y $0{.}306$ en SAIDI; $0{.}740$ y $0{.}749$ en SAIFI). El patrón territorial de SAIFI es, por tanto, transferible entre las zonas del operador durante el periodo estudiado; el de SAIDI lo es solo en parte. Esta transferencia se refiere a zonas de la misma red en 2024--2025 y no se extiende por sí sola a años futuros ni a otras empresas. Las Tablas~\ref{tab:cross_section_saidi} y~\ref{tab:cross_section_saifi} presentan los coeficientes del modelo OLS completo, cuyos valores-p no están afectados por la selección, e indican qué variables retiene la selección paso a paso.
 
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Corte transversal de SAIDI promedio por cuadrante, OLS completo ($N=344$; $R^2=0{.}890$)}
+\caption{Corte transversal de SAIDI promedio por cuadrante, OLS completo ($N=344$; $R^2=0{.}360$)}
 \label{tab:cross_section_saidi}
 \input{tablas/tab_cross_section_saidi.tex}
 \end{table}
@@ -243,7 +403,7 @@ El ajuste dentro de muestra es alto ($R^2=0{.}89$ para SAIDI y $0{.}84$ para SAI
 \begin{table}[!htbp]
 \centering
 \small
-\caption{Corte transversal de SAIFI promedio por cuadrante, OLS completo ($N=344$; $R^2=0{.}836$)}
+\caption{Corte transversal de SAIFI promedio por cuadrante, OLS completo ($N=344$; $R^2=0{.}817$)}
 \label{tab:cross_section_saifi}
 \input{tablas/tab_cross_section_saifi.tex}
 \end{table}
@@ -251,7 +411,7 @@ El ajuste dentro de muestra es alto ($R^2=0{.}89$ para SAIDI y $0{.}84$ para SAI
 \subsection{Descomposición territorial del SAIDI}
 \label{sec:resultados_descomposicion}
 
-La aproximación de la ecuación~\eqref{eq:descomposicion_saidi} reproduce el ordenamiento del SAIDI acumulado en los $324$ cuadrantes con al menos un evento (correlación de Spearman de $0{.}97$). Las diferencias territoriales del indicador se explican por la frecuencia de los eventos ($55{.}0$~\%) y por el número de usuarios que alcanza cada evento ($50{.}0$~\%), mientras que la duración por evento no contribuye a ellas ($-4{.}9$~\%): los cuadrantes con mayor SAIDI no son aquellos en los que las interrupciones duran más, sino aquellos en los que ocurren más interrupciones y cada una afecta a más usuarios.
+Con la duración media ponderada por usuarios, la Ecuación~\eqref{eq:descomposicion_saidi} reproduce las horas-usuario de los $324$ cuadrantes con al menos un evento (correlación de rangos de $0{.}99998$; la diferencia proviene del $0{.}18$~\% de las horas que cae fuera de la ventana). Las diferencias territoriales del indicador se explican por la frecuencia de los eventos ($67{.}7$~\%) y por el número de usuarios que alcanza cada evento ($56{.}8$~\%), mientras que la duración por evento actúa en sentido contrario ($-24{.}4$~\%): los cuadrantes con mayor SAIDI no son aquellos en los que las interrupciones duran más, sino aquellos en los que ocurren más interrupciones y cada una afecta a más usuarios; de hecho, en esos cuadrantes la duración media es menor.
 
 \begin{table}[!htbp]
 \centering
@@ -263,63 +423,93 @@ La aproximación de la ecuación~\eqref{eq:descomposicion_saidi} reproduce el or
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} $324$ cuadrantes con al menos un evento en 2024--2025. *** $p<0{.}001$; ** $p<0{.}01$; * $p<0{.}05$.
+\noindent\footnotesize\textit{Nota:} $324$ cuadrantes con al menos un evento en 2024--2025. *** valor-p $<0{.}001$; ** valor-p $<0{.}01$; * valor-p $<0{.}05$.
 \end{table}
 
-La Tabla~\ref{tab:descomposicion_saidi} muestra que los factores actúan sobre componentes distintos. La escala del cuadrante (número de elementos, longitud de la red y usuarios) se asocia con más eventos y con un mayor alcance de cada uno, pero con una duración por evento menor, lo que es coherente con una atención más rápida en las zonas urbanas y densas. La vegetación, en cambio, no se relaciona con la frecuencia ni con el alcance, sino con la duración: los cuadrantes con mayor NDVI registran eventos más largos ($\rho_S=0{.}24$). Este resultado ofrece un mecanismo para el hallazgo de la Sección~\ref{sec:resultados_corte_transversal}, en la que el NDVI resultó relevante para SAIDI pero no para SAIFI: en las zonas más vegetadas la reposición tarda más, probablemente por las condiciones de acceso y por la naturaleza de las fallas asociadas a la vegetación. Un patrón análogo se observa en la proporción de usuarios de estrato~1, asociada con menos eventos pero más largos.
+La Tabla~\ref{tab:descomposicion_saidi} muestra que los factores actúan sobre componentes distintos. La escala del cuadrante (número de elementos, longitud de la red y usuarios) se asocia con más eventos y con un mayor alcance de cada uno, pero con una duración por evento claramente menor ($\hat{\rho}_S=-0{.}47$ para el número de elementos), lo que es coherente con una atención más rápida en las zonas urbanas y densas. La vegetación, en cambio, no se relaciona con la frecuencia ni con el alcance, sino débilmente con la duración: los cuadrantes con mayor NDVI registran eventos algo más largos ($\hat{\rho}_S=0{.}14$; valor-p $<0{.}05$), lo que sugiere que en las zonas más vegetadas la reposición tarda más, probablemente por las condiciones de acceso y por la naturaleza de las fallas asociadas a la vegetación. Un patrón análogo se observa en la proporción de usuarios de estrato~1, asociada con menos eventos pero más largos.
 
 Desde la perspectiva de la gestión, la descomposición sugiere hipótesis sobre el tipo de intervención según el componente que domina en cada zona: la frecuencia se asocia con el mantenimiento preventivo y la poda; el alcance por evento, con el seccionamiento y la topología de la red; y la duración, con la logística de atención y la accesibilidad de los cuadrantes rurales y vegetados. Al tratarse de asociaciones observacionales, estas hipótesis deben contrastarse con el historial de intervenciones antes de atribuirles un efecto.
 
 \subsection{Variables más relevantes: triangulación entre modelos}
 \label{sec:resultados_triangulacion}
 
-La Tabla~\ref{tab:triangulacion} reúne, para cada variable, la evidencia de las tres fuentes previstas en la Sección~\ref{sec:interpretacion_resultados_etapa5}: la importancia por permutación del Random Forest ajustado (Figuras~\ref{fig:saidi_rf_imp} y~\ref{fig:saifi_rf_imp}), los coeficientes del modelo FE del panel semanal y los del corte transversal. Las tres fuentes responden a preguntas y escalas distintas ---contribución predictiva semanal, efecto dentro del cuadrante a lo largo del tiempo y asociación entre cuadrantes---, y las variables constantes en el tiempo no se identifican en el modelo FE. Por ello la tabla no suma evidencia de un mismo efecto, sino que indica en qué escala aparece cada variable. Una variable se considera relevante si aparece en al menos dos de ellas: entre las seis primeras por importancia en el Random Forest, con coeficiente significativo al $5$~\% en el modelo FE, o significativa al $5$~\% en el corte transversal.
+La Tabla~\ref{tab:triangulacion} reúne, para cada variable, la evidencia de las tres fuentes previstas en la Sección~\ref{sec:interpretacion_resultados_etapa5}: la importancia por permutación del Random Forest de magnitud (Figuras~\ref{fig:saidi_rf_imp} y~\ref{fig:saifi_rf_imp}), los coeficientes del modelo FE del panel semanal y los del corte transversal. Las tres fuentes responden a preguntas distintas: contribución \textit{predictiva} semanal, asociación \textit{dentro} del cuadrante a lo largo del tiempo y asociación \textit{entre} cuadrantes. Las variables constantes en el tiempo no se identifican en el modelo FE, que las absorbe en el efecto fijo. Por ello la tabla no suma evidencia de un mismo efecto, sino que indica en qué escala aparece cada variable. La regla se fijó antes de observar los resultados y se aplica por separado a cada indicador: una variable se considera relevante para un indicador si, para ese indicador, cumple al menos dos de tres condiciones: estar entre las seis primeras por importancia en el Random Forest, tener coeficiente significativo al $5$~\% en el modelo FE o ser significativa al $5$~\% en el corte transversal. Una variable con un solo respaldo se reporta como tal (``solo RF'' o ``solo corte transversal''), sin considerarla irrelevante. La importancia del Random Forest es respaldo predictivo y no una asociación al $5$~\%, y la multicolinealidad documentada entre las variables de escala del cuadrante impide interpretar sus coeficientes individuales como efectos aislados; por eso la relevancia de esas variables se lee como relevancia conjunta de la escala de la red.
 
 \begin{table}[!htbp]
 \centering
 \footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\setlength{\tabcolsep}{3.2pt}
 \caption{Triangulación de la relevancia de las variables entre modelos}
 \label{tab:triangulacion}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm} c c c c c c >{\raggedright\arraybackslash}p{2.0cm}@{}}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm} c c c c c c >{\raggedright\arraybackslash}p{1.9cm} >{\raggedright\arraybackslash}p{1.9cm}@{}}
 \toprule
-& \multicolumn{2}{c}{\textbf{RF (rango)}} & \multicolumn{2}{c}{\textbf{FE semanal}} & \multicolumn{2}{c}{\textbf{Corte transversal}} & \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
-\textbf{Variable} & SAIDI & SAIFI & SAIDI & SAIFI & SAIDI & SAIFI & \textbf{Veredicto} \\
+& \multicolumn{2}{c}{\textbf{RF (rango)}} & \multicolumn{2}{c}{\textbf{FE semanal}} & \multicolumn{2}{c}{\textbf{Corte transversal}} & \multicolumn{2}{c}{\textbf{Veredicto}} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+\textbf{Variable} & SAIDI & SAIFI & SAIDI & SAIFI & SAIDI & SAIFI & SAIDI & SAIFI \\
 \midrule
-\texttt{n\_elementos}            & 2 & 2 & abs. & abs. & $+$*** & $+$*** & Relevante \\
-\texttt{longitud\_red\_km}       & 1 & 1 & abs. & abs. & $-$*** & $-$\textsuperscript{.} & Relevante \\
-\texttt{prop\_estrato\_1}, \texttt{\_2} & 3--4 & 3--4 & n.s. & n.s. & n.s. & n.s. & Solo RF \\
-\texttt{prop\_no\_residencial}   & 7 & 8 & n.s. & n.s. & n.s. & n.s. & No relevante \\
-\texttt{ndvi} (propio y vecinos) & 5--6 & 7--9 & n.s. & n.s. & $+$** & n.s. & Relevante (SAIDI) \\
-Exposición sísmica               & 15--16 & 13--16 & n.s. & n.s. & n.s. & $+$\textsuperscript{.} & No relevante \\
-Clima rezagado                   & 8--14 & 6--15 & n.s. & n.s. & n.s. & n.s. & No relevante \\
-Rezago propio ($t-1$)            & 11 & 12 & $+$*** & n.s. & -- & -- & Solo SAIDI semanal \\
-Rezago de vecinos ($t-1$)        & 13 & 5 & $+$* & n.s. & -- & -- & Débil \\
+\texttt{n\_elementos}            & 5 & 2 & abs. & abs. & $+$** & $+$*** & Relevante & Relevante \\
+\texttt{longitud\_red\_km}       & 6 & 1 & abs. & abs. & $+$\textsuperscript{.} & n.s. & Solo RF & Solo RF \\
+\texttt{prop\_estrato\_1}, \texttt{\_2} & 2, 4 & 4, 3 & n.s. & n.s. & n.s. & n.s. & Solo RF & Solo RF \\
+\texttt{prop\_no\_residencial}   & 3 & 6 & n.s. & n.s. & n.s. & n.s. & Solo RF & Solo RF \\
+Rezago propio ($t-1$)            & 1 & 7 & $+$* & n.s. & -- & -- & Relevante & No relevante \\
+Rezago de vecinos ($t-1$)        & 16 & 5 & n.s. & n.s. & -- & -- & No relevante & Solo RF \\
+\texttt{ndvi} (propio y vecinos) & 9--11 & 11--12 & n.s. & $\pm$\textsuperscript{a} & n.s. & n.s. & No relevante & Solo FE \\
+Exposición sísmica               & 13--14 & 14--16 & n.s. & n.s. & n.s. & \textsuperscript{.} & No relevante & No relevante \\
+Clima rezagado                   & 8--15 & 8--15 & n.s. & n.s. & n.s. & n.s. & No relevante & No relevante \\
 \bottomrule
 \end{tabular}
+\end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} rango de importancia por permutación entre $16$ predictoras. FE semanal con errores agrupados por cuadrante; ``abs.'': variable constante en el tiempo, absorbida por el efecto fijo. Corte transversal: OLS completo (Tablas~\ref{tab:cross_section_saidi} y~\ref{tab:cross_section_saifi}); en el corte transversal el NDVI, la precipitación y la sismicidad entran como promedios del periodo. *** $p<0{.}001$; ** $p<0{.}01$; * $p<0{.}05$; \textsuperscript{.} $p<0{.}10$; n.s.: no significativa.
+\noindent\footnotesize\textit{Nota:} rango de importancia por permutación entre las $16$ predictoras del modelo de magnitud. FE semanal con errores agrupados por cuadrante; ``abs.'': variable constante en el tiempo, absorbida por el efecto fijo. Corte transversal: OLS completo (Tablas~\ref{tab:cross_section_saidi} y~\ref{tab:cross_section_saifi}); en el corte transversal el NDVI, la precipitación y la sismicidad entran como promedios del periodo, y los rezagos no se definen. *** valor-p $<0{.}001$; ** valor-p $<0{.}01$; * valor-p $<0{.}05$; \textsuperscript{.} valor-p $<0{.}10$; n.s.: no significativa. \textsuperscript{a}~En SAIFI, NDVI de los vecinos negativo al $5$~\% y NDVI propio positivo al $10$~\%; signos opuestos de dos series muy correlacionadas, que no se interpretan como un efecto.
 \end{table}
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{img/fig_importancia_rf_SAIDI.pdf}
-    \caption{Importancia por permutación de las predictoras en el Random Forest ajustado de SAIDI.}
+    \caption{Importancia por permutación de las predictoras en el Random Forest de magnitud de SAIDI.}
     \label{fig:saidi_rf_imp}
 \end{figure}
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[width=0.85\textwidth]{img/fig_importancia_rf_SAIFI.pdf}
-    \caption{Importancia por permutación de las predictoras en el Random Forest ajustado de SAIFI.}
+    \caption{Importancia por permutación de las predictoras en el Random Forest de magnitud de SAIFI.}
     \label{fig:saifi_rf_imp}
 \end{figure}
 
-La convergencia se limita a las variables de \textit{tamaño y forma de la red}: el número de elementos y la longitud de red son las dos primeras en importancia en ambos Random Forest y las más significativas en ambos cortes transversales. Para SAIDI se suma la vegetación (NDVI). Las variables que cambian de semana a semana (clima, NDVI y sismicidad rezagados) no resultan significativas en ningún modelo de panel, lo que es coherente con la escasa ganancia de los modelos sobre la media del cuadrante. Las proporciones de estrato ocupan posiciones altas en el Random Forest pero no son significativas en los modelos lineales; como son atributos fijos de cada cuadrante, es probable que el bosque las use como identificadores del cuadrante, es decir, como sustituto del efecto fijo, más que como un efecto socioeconómico propiamente dicho.
+La convergencia entre fuentes se limita a dos señales. La primera es el \textit{tamaño de la red}: el número de elementos está entre las cinco primeras variables de ambos Random Forest y es significativo en ambos cortes transversales, por lo que es relevante para los dos indicadores. Como el número de elementos y la longitud de red están muy correlacionados ($\hat{\rho}_S=0{.}94$ entre cuadrantes) y tienen factores de inflación de varianza de $16$ y $15$, su relevancia se interpreta de forma conjunta, como escala de la red, y no como el efecto aislado de cada variable. La segunda señal es propia de SAIDI: el rezago de la respuesta es la variable más importante del bosque y la única variable semanal significativa en el modelo FE, lo que refleja el arrastre de los eventos que continúan de una semana a la siguiente. Las proporciones de estrato y de clientes no residenciales ocupan posiciones altas en el Random Forest, pero no son significativas en los modelos lineales; como son atributos fijos de cada cuadrante, es probable que el bosque las use como identificadores del cuadrante, es decir, como sustituto del efecto fijo, y esa importancia predictiva no se interpreta como un efecto. La vegetación no es relevante para ninguno de los dos indicadores con la construcción por evento: en SAIFI tiene un único respaldo, de signo ambiguo, en el modelo FE, y en la descomposición solo conserva una asociación débil con la duración de los eventos (Tabla~\ref{tab:descomposicion_saidi}). Las variables climáticas y sísmicas rezagadas no resultan significativas en ningún modelo.
 
-El coeficiente negativo de \texttt{longitud\_red\_km} merece comentario, porque podría leerse como contraintuitivo: una red más extensa expone más activos a falla. Condicionada al número de elementos, la longitud deja de medir exposición y pasa a aproximar el carácter rural y disperso del cuadrante: a igual número de activos, mayor longitud implica menor densidad de usuarios y, por tanto, menor contribución a un indicador ponderado por usuarios afectados. Esta lectura es una hipótesis que los datos no permiten verificar, y el signo no justifica reducir la red como intervención. La antigüedad de los activos, que en la versión anterior del análisis aparecía con signo negativo, ya no se incluye: las fechas de modificación con que se calculaba son en su mayoría de 2026, posteriores al periodo de estudio, y no permiten medir el envejecimiento de la red.
+El signo de \texttt{longitud\_red\_km} merece comentario. En SAIDI es positivo y solo marginalmente significativo (valor-p de $0{.}093$), lo que es coherente con que en las zonas extensas y dispersas los eventos duren más. En SAIFI es negativo y no significativo (valor-p de $0{.}131$): condicionada al número de elementos, la longitud deja de medir exposición y pasa a aproximar el carácter rural y disperso del cuadrante. La densidad de usuarios por kilómetro de red no explica ese signo, que desaparece al retirar el número de elementos, con el que la longitud tiene una correlación de $0{.}91$ (Apéndice~\ref{app:ext_densidad}). La regla de relevancia no se modifica por estos resultados: la longitud de red cuenta con respaldo predictivo en ambos bosques, pero no con una asociación al $5$~\% en los modelos lineales, y por eso se reporta como ``solo RF'' y no como irrelevante. Ninguno de los dos signos justifica modificar la red como intervención. La antigüedad de los activos, que en versiones anteriores del análisis aparecía con signo negativo, ya no se incluye: las fechas de modificación con que se calculaba son en su mayoría de 2026, posteriores al periodo de estudio, y no permiten medir el envejecimiento de la red.
+
+Que las zonas con más red y más usuarios concentren más afectación es esperable, porque el aporte de cada zona al indicador de la empresa crece con el número de usuarios que atiende. Para separar ese componente de escala de lo que aporta la historia de interrupciones, se compararon tres regresiones de corte transversal para la afectación de 2025 de cada cuadrante, en escala logarítmica (Tabla~\ref{tab:mas_alla_tamano}). El tamaño, medido por usuarios y elementos de red, explica el $68{.}0$~\% de la variación de SAIDI y el $61{.}4$~\% de la de SAIFI; la afectación de 2024 explica el $82{.}5$ y el $90{.}1$~\%. Añadir la historia al tamaño eleva el $R^2$ en $17$ y $29$ puntos, mientras que añadir el tamaño a la historia lo eleva en $2$ y $1$ punto. La historia contiene, por tanto, información que la escala no contiene. Además, la \textit{intensidad por usuario}, es decir, las horas de interrupción por usuario del propio cuadrante, casi no se relaciona con el tamaño en SAIDI (Spearman de $0{.}15$) y es persistente entre años ($0{.}73$): existen zonas pequeñas con duraciones por usuario altas año tras año, que un criterio de tamaño no identificaría. Este resultado, junto con la menor captura del orden por número de usuarios (Sección~\ref{sec:validacion_ranking}) y con la contribución negativa de la duración por evento en la descomposición del SAIDI (Tabla~\ref{tab:descomposicion_saidi}), indica que los hallazgos no se reducen a la escala de la red.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Aporte del tamaño y de la historia a la afectación de 2025 por cuadrante}
+\label{tab:mas_alla_tamano}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+\textbf{Medida} & \textbf{SAIDI} & \textbf{SAIFI} \\
+\midrule
+$R^2$: solo tamaño (usuarios y elementos de red) & $0{.}680$ & $0{.}614$ \\
+$R^2$: solo afectación de 2024 & $0{.}825$ & $0{.}901$ \\
+$R^2$: tamaño y afectación de 2024 & $0{.}849$ & $0{.}907$ \\
+\addlinespace
+Spearman entre la afectación de 2025 y los usuarios & $0{.}814$ & $0{.}830$ \\
+Spearman entre la afectación de 2025 y la de 2024 & $0{.}914$ & $0{.}952$ \\
+Spearman entre la intensidad por usuario y los usuarios & $0{.}152$ & $0{.}505$ \\
+Spearman de la intensidad por usuario entre 2024 y 2025 & $0{.}729$ & $0{.}850$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} $344$ cuadrantes; regresiones OLS de $\log(1+10^4\,y_{2025})$. Intensidad por usuario: indicador del cuadrante multiplicado por los usuarios totales de la empresa y dividido por los usuarios del cuadrante. Cálculo reproducible en \texttt{Etapa5\_12\_generalizacion\_escalas.R}.
+\end{table}
 
 Las Figuras~\ref{fig:saidi_pred_obs} y~\ref{fig:saifi_pred_obs} contrastan los valores observados y pronosticados por FE de cuadrante en el conjunto de prueba. La nube se concentra en una banda estrecha de valores pronosticados para cada cuadrante, mientras los valores observados se dispersan en todo el rango: es la expresión gráfica de que el modelo anticipa el nivel del cuadrante, pero no la magnitud de la semana concreta.
 
@@ -340,7 +530,7 @@ Las Figuras~\ref{fig:saidi_pred_obs} y~\ref{fig:saifi_pred_obs} contrastan los v
 \subsection{Validación fuera de muestra de la priorización territorial}
 \label{sec:validacion_ranking}
 
-La Tabla~\ref{tab:captura_ranking} y la Figura~\ref{fig:captura_ranking} presentan la curva de captura definida en la ecuación~\eqref{eq:curva_captura}. El orden construido con la afectación de 2024 se aproxima estrechamente al orden óptimo de 2025. Los diez cuadrantes con mayor afectación en 2024 concentraron el $59{.}6$~\% del SAIDI y el $53{.}2$~\% del SAIFI operativos de 2025, frente a un máximo alcanzable de $61{.}7$~\% y $54{.}6$~\%, respectivamente, y frente al $2{.}9$~\% esperado bajo una selección aleatoria. Con treinta cuadrantes, que representan el $8{.}7$~\% del territorio, el orden histórico capturó el $78{.}5$~\% del SAIDI y el $71{.}7$~\% del SAIFI.
+La Tabla~\ref{tab:captura_ranking} y la Figura~\ref{fig:captura_ranking} presentan la curva de captura definida en la Ecuación~\eqref{eq:curva_captura}, calculada con la construcción principal de la respuesta sobre los $344$ cuadrantes del panel. El orden construido con la afectación de 2024 se aproxima al orden óptimo de 2025. Los diez cuadrantes con mayor afectación en 2024 concentraron el $37{.}6$~\% del SAIDI y el $52{.}6$~\% del SAIFI operativos de 2025, frente a un máximo alcanzable de $40{.}5$~\% y $55{.}3$~\%, respectivamente, y frente al $2{.}9$~\% esperado bajo una selección aleatoria. Con treinta cuadrantes, que representan el $8{.}7$~\% del territorio, el orden histórico capturó el $54{.}3$~\% del SAIDI y el $72{.}5$~\% del SAIFI. La concentración del SAIDI es menor que la del SAIFI porque la duración de los eventos muy largos se reparte entre cuadrantes de forma menos persistente que el número de usuarios afectados.
 
 \begin{table}[!htbp]
 \centering
@@ -352,7 +542,7 @@ La Tabla~\ref{tab:captura_ranking} y la Figura~\ref{fig:captura_ranking} present
 \end{adjustbox}
 
 \vspace{2pt}
-\noindent\footnotesize\textit{Nota:} $k=47$ corresponde al número de cuadrantes clasificados en prioridad~A y~B. El orden óptimo se construye con los valores observados de 2025 y constituye una cota superior no alcanzable \emph{ex ante}.
+\noindent\footnotesize\textit{Nota:} construcción principal de la respuesta, $344$ cuadrantes. $k=47$ ($13{.}7$~\% de los cuadrantes) se conserva como corte adicional de referencia. El orden óptimo se construye con los valores observados de 2025 y constituye una cota superior no alcanzable \emph{ex ante}.
 \end{table}
 
 \begin{figure}[!htbp]
@@ -362,8 +552,36 @@ La Tabla~\ref{tab:captura_ranking} y la Figura~\ref{fig:captura_ranking} present
     \label{fig:captura_ranking}
 \end{figure}
 
-La historia de interrupciones aportó información que la sola escala del cuadrante no contiene. El orden por número de usuarios capturó entre $7$ y $14$ puntos porcentuales menos que el orden histórico en todos los cortes considerados, lo que indica que la concentración de la afectación no se explica únicamente por el tamaño de la población atendida. La persistencia del orden se refleja también en la correlación de Spearman entre los totales de 2024 y de 2025, de $0{.}93$ para SAIDI y de $0{.}95$ para SAIFI.
+La historia de interrupciones aportó información que la sola escala del cuadrante no contiene. El orden por número de usuarios capturó entre $9$ y $21$ puntos porcentuales menos que el orden histórico en todos los cortes considerados, lo que indica que la concentración de la afectación no se explica únicamente por el tamaño de la población atendida. La persistencia del orden se refleja también en la correlación de Spearman entre los totales de 2024 y de 2025, de $0{.}91$ para SAIDI y de $0{.}95$ para SAIFI.
 
-El conjunto de cuadrantes prioritarios resultó, además, estable frente a la variación semanal. En el \emph{bootstrap} sobre las semanas de 2024, los cuadrantes 117, 107 y 296 permanecieron entre los diez primeros de SAIDI en más del $98$~\% de las réplicas, y el índice de Jaccard medio entre el conjunto remuestreado y el original fue de $0{.}66$ para SAIDI y de $0{.}78$ para SAIFI. Las sustituciones se concentraron en las últimas posiciones de la lista, lo que sugiere revisar anualmente el límite de la prioridad~A, pero no su núcleo. Dos precisiones delimitan este resultado. La concentración depende de la construcción del indicador: con el SAIDI reconstruido evento a evento, los diez primeros cuadrantes de 2024 capturan el $32{.}4$~\% del SAIDI de 2025, frente a un óptimo del $35{.}7$~\% (Apéndice~\ref{app:robustez_indicador}). Y la captura mide la capacidad del orden para anticipar dónde se concentrará la afectación, no el beneficio de intervenir esos cuadrantes, que requiere una evaluación operativa.
+El conjunto de cuadrantes prioritarios resultó, además, estable frente a la variación semanal. En el \emph{bootstrap} sobre las semanas de 2024, los cuadrantes 117 y 149 permanecieron entre los diez primeros de SAIDI en todas las réplicas, y el 116 y el 107 en más del $94$~\%; el índice de Jaccard medio entre el conjunto remuestreado y el original fue de $0{.}71$ para SAIDI y de $0{.}78$ para SAIFI. Las sustituciones se concentraron en las últimas posiciones de la lista, lo que sugiere revisar anualmente el límite de la prioridad~A, pero no su núcleo.
 
-En síntesis, \textbf{para la magnitud de la afectación condicional a la falla, FE de cuadrante es el modelo de menor error en SAIDI y la media histórica del cuadrante en SAIFI}; ambos superan a la persistencia y a Random Forest, pero no se demostró que FE mejore el promedio histórico de cada cuadrante. \textbf{La ocurrencia de falla sí es pronosticable} (AUC de $0{.}84$), aunque esa capacidad proviene de la propensión histórica del cuadrante más que de las variables semanales, y su combinación con la magnitud produce un pronóstico incondicional que mejora al promedio del cuadrante en SAIDI. \textbf{Para la explicación del patrón territorial, SAR es el modelo preferido en SAIDI con todas las matrices de vecindad, y OLS en SAIFI}; el ajuste está dominado por la escala de la red, que actúa sobre la frecuencia y el alcance de los eventos, mientras que la vegetación actúa sobre su duración. Finalmente, \textbf{la priorización territorial construida con un año anticipa la afectación del año siguiente} con una captura cercana a la óptima, cuya magnitud depende de la construcción del indicador.
+La Tabla~\ref{tab:captura_ic} acompaña las capturas con intervalos de confianza obtenidos remuestreando, por bloques de cuatro semanas, las semanas de 2024 con que se construye el orden y las de 2025 con que se mide la captura. Los intervalos son amplios para SAIDI con diez cuadrantes ($26{.}6$ a $46{.}6$~\%), porque unos pocos eventos largos pesan mucho en el total anual, y más estrechos para SAIFI ($45{.}5$ a $56{.}3$~\%). En todas las réplicas, el orden histórico capturó más que una selección aleatoria, y con diez cuadrantes su captura se mantuvo entre el $76$ y el $98$~\% de la del orden óptimo.
+
+\begin{table}[!htbp]
+\centering
+\small
+\caption{Captura de la afectación de 2025 por el orden de 2024: intervalos de confianza del $95$~\% por remuestreo de bloques de cuatro semanas ($344$ cuadrantes; $2\,000$ réplicas)}
+\label{tab:captura_ic}
+\begin{adjustbox}{max width=\linewidth}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Captura del orden 2024 (\%)}} & \multicolumn{3}{c}{\textbf{Razón frente al orden óptimo}} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+\textbf{Indicador} & $\boldsymbol{k}$ & \textbf{Estimación} & \makecell[c]{\textbf{Límite}\\\textbf{inferior}} & \makecell[c]{\textbf{Límite}\\\textbf{superior}} & \textbf{Estimación} & \makecell[c]{\textbf{Límite}\\\textbf{inferior}} & \makecell[c]{\textbf{Límite}\\\textbf{superior}} \\
+\midrule
+SAIDI & 10 & $37{.}6$ & $26{.}6$ & $46{.}6$ & $0{.}93$ & $0{.}76$ & $0{.}98$ \\
+ & 30 & $54{.}3$ & $45{.}3$ & $60{.}9$ & $0{.}93$ & $0{.}82$ & $0{.}94$ \\
+SAIFI & 10 & $52{.}6$ & $45{.}5$ & $56{.}3$ & $0{.}95$ & $0{.}82$ & $0{.}98$ \\
+ & 30 & $72{.}5$ & $67{.}5$ & $75{.}8$ & $0{.}93$ & $0{.}86$ & $0{.}95$ \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+
+\vspace{2pt}
+\noindent\footnotesize\textit{Nota:} razón frente al orden óptimo: captura del orden 2024 dividida por la del mejor orden posible de 2025 en la misma réplica. Cálculo reproducible en \texttt{Etapa5\_14\_robustez\_operativa.R}.
+\end{table}
+
+Esta validación respalda una parte específica de los objetivos: que un orden territorial construido con información pasada anticipa dónde se concentrará la afectación, insumo del prototipo de priorización del OE3. No sustituye la evaluación de la magnitud semanal ni la de las variables relevantes, que responden a preguntas distintas y se reportan en las secciones anteriores, y sus cifras no se trasladan a otras construcciones de la respuesta (Apéndice~\ref{app:robustez_indicador}). Tampoco mide el beneficio de intervenir esos cuadrantes, que requiere una evaluación operativa.
+
+En síntesis, \textbf{la magnitud de la afectación condicional a la falla es pronosticable solo en parte}: en SAIDI, los modelos superan a la media histórica del cuadrante, con FE de cuadrante como referencia y una ventaja que proviene sobre todo del arrastre de los eventos abiertos; en SAIFI, ningún modelo mejora a la media, y todos superan a la persistencia. \textbf{La ocurrencia de falla sí es pronosticable} (AUC de $0{.}845$ con el clasificador y de $0{.}853$ con una binomial negativa del número de eventos), aunque esa capacidad proviene de la propensión histórica del cuadrante más que de las variables semanales, y su combinación con la magnitud produce un pronóstico incondicional que mejora al promedio del cuadrante en SAIDI, con una mejora atribuible al esquema de dos partes y no específicamente al clasificador; en esa escala, el modelo Tweedie de un solo paso obtiene un error todavía menor. \textbf{En el SAIDI, el arrastre de las interrupciones abiertas es anticipable y la magnitud de los eventos nuevos no lo es}: el pronóstico que separa ambos componentes, con la duración residual estimada por familia de elemento, iguala en error cuadrático al Tweedie, mejora al de dos partes, es prácticamente insesgado y ordena mejor las observaciones. El exceso de ceros del panel se explica por la sobredispersión de los conteos y no por ceros estructurales. \textbf{En la explicación del patrón territorial no queda dependencia espacial significativa} una vez controlada la estructura del cuadrante; el ajuste está dominado por la escala de la red, que actúa sobre la frecuencia y el alcance de los eventos. Finalmente, \textbf{la priorización territorial construida con un año anticipa la afectación del año siguiente} con una captura cercana a la óptima, alta en SAIFI y moderada en SAIDI.
